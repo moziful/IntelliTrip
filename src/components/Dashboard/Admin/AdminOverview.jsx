@@ -224,6 +224,7 @@ export default function AdminOverview({ user, destinations = [], trips = [], fav
                         } ${roleChanging === (u.id || u._id?.toString()) ? "opacity-50 pointer-events-none" : "hover:opacity-80"}`}
                       >
                         <option value="user">Traveller</option>
+                        <option value="organizer">Organizer</option>
                         <option value="admin">Admin</option>
                       </select>
                       <LuChevronDown className="pointer-events-none absolute right-2 h-3 w-3 opacity-60" />

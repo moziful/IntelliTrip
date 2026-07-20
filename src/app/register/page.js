@@ -34,13 +34,13 @@ const ROLES = [
     highlight: "text-violet-600 dark:text-violet-400",
   },
   {
-    id: "admin",
-    label: "Admin",
-    description: "Manage destinations, moderate reviews, and oversee platform data.",
+    id: "organizer",
+    label: "Organizer",
+    description: "List packages, manage destinations, and coordinate group travel experiences.",
     icon: <LuShieldCheck className="h-7 w-7" />,
-    color: "bg-rose-500",
-    border: "border-rose-500/40",
-    highlight: "text-rose-500 dark:text-rose-400",
+    color: "bg-amber-500",
+    border: "border-amber-500/40",
+    highlight: "text-amber-600 dark:text-amber-400",
   },
 ];
 

@@ -414,7 +414,7 @@ export default function DashboardPage() {
                                 if (newRole === (u.role || "user")) return;
                                 triggerModal(
                                   "Change Role",
-                                  `Switch ${u.name} to "${newRole === "user" ? "Traveller" : "Admin"}"?`,
+                                  `Switch ${u.name} to "${newRole === "user" ? "Traveller" : newRole === "organizer" ? "Organizer" : "Admin"}"?`,
                                   "warning",
                                   () => {
                                     executeMutation("update-user-role", "user", { role: newRole }, u.id);
@@ -425,10 +425,13 @@ export default function DashboardPage() {
                               className={`appearance-none text-[10px] font-black pl-2.5 pr-7 py-1 rounded-full border cursor-pointer focus:outline-none transition-all ${
                                 (u.role || "user") === "admin"
                                   ? "bg-rose-500/10 text-rose-600 border-rose-500/20 dark:text-rose-400"
+                                  : (u.role || "user") === "organizer"
+                                  ? "bg-amber-500/10 text-amber-600 border-amber-500/20 dark:text-amber-400"
                                   : "bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:text-emerald-400"
                               } hover:opacity-80`}
                             >
                               <option value="user">Traveller</option>
+                              <option value="organizer">Organizer</option>
                               <option value="admin">Admin</option>
                             </select>
                             <LuShield className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-50" />

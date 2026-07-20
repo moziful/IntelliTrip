@@ -32,17 +32,6 @@ export default function Navbar() {
   const { user, logout, updateRole } = useAuth();
   const isLoggedIn = !!user;
 
-  // START: DEMO ROLE SWITCHER EVENT BINDING (Delete this block to clean app)
-  React.useEffect(() => {
-    const handleSwitch = (e) => {
-      if (updateRole) {
-        updateRole(e.detail);
-      }
-    };
-    window.addEventListener("switch-role", handleSwitch);
-    return () => window.removeEventListener("switch-role", handleSwitch);
-  }, [updateRole]);
-  // END: DEMO ROLE SWITCHER EVENT BINDING
 
   const guestLinks = [
     { label: "Home", path: "/", icon: <LuHouse className="text-base" />, priority: "low" },
@@ -361,28 +350,7 @@ export default function Navbar() {
       </AnimatePresence>
     </nav>
 
-    {/* START: FLOATING DEMO ROLE SWITCHER (Delete this block to clean app) */}
-    <div className="fixed bottom-6 left-6 z-[9999] bg-rose-600 dark:bg-rose-700 text-white rounded-xl p-2 shadow-2xl flex items-center gap-1.5 border border-rose-500/30">
-      <span className="text-[9px] font-black uppercase text-rose-100 px-1 shrink-0">
-        Demo Role:
-      </span>
-      {["user", "organizer", "admin"].map((r) => (
-        <button
-          key={r}
-          onClick={() => {
-            if (updateRole) updateRole(r);
-          }}
-          className={`text-[9px] font-black px-2 py-1 rounded-lg capitalize transition-all cursor-pointer ${
-            (user?.role === r || (!user?.role && r === "user"))
-              ? "bg-white text-rose-600 shadow-md"
-              : "text-rose-100 hover:bg-rose-500/40"
-          }`}
-        >
-          {r}
-        </button>
-      ))}
-    </div>
-    {/* END: FLOATING DEMO ROLE SWITCHER */}
+
     </>
   );
 }
