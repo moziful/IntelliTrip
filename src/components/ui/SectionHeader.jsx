@@ -9,7 +9,7 @@ export default function SectionHeader({ badgeText, badgeIcon, title, description
       className="flex flex-col items-center text-center space-y-3 mb-12"
       initial={{ y: -20, opacity: 0 }}
       whileInView={{ y: 0, opacity: 1 }}
-      viewport={{ once: true, margin: "-100px" }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
     >
       {badgeText && (

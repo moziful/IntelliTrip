@@ -51,7 +51,7 @@ export default function AIFeatures() {
     <motion.section 
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-120px" }}
+      viewport={{ once: true }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-transparent"
     >
@@ -73,7 +73,7 @@ export default function AIFeatures() {
             className="lg:col-span-6 flex flex-col gap-4"
             initial={{ x: -30, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 100, damping: 15 }}
           >
             {TABS.map((tab) => {
@@ -146,7 +146,7 @@ export default function AIFeatures() {
             className="lg:col-span-6 flex items-center justify-center relative min-h-[380px] bg-violet-50/30 dark:bg-violet-950/10 border border-violet-200/30 dark:border-violet-800/10 p-6 sm:p-8 rounded-[36px] overflow-hidden backdrop-blur-sm shadow-inner shadow-violet-500/5"
             initial={{ x: 30, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 100, damping: 15 }}
           >
             {/* Background absolute blurred circles */}

@@ -40,7 +40,7 @@ export default function Testimonials() {
     <motion.section 
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-120px" }}
+      viewport={{ once: true }}
       transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
       className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-transparent relative overflow-hidden"
     >
@@ -59,30 +59,11 @@ export default function Testimonials() {
         />
 
         {/* Testimonials Columns Grid */}
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-60px" }}
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: {
-                staggerChildren: 0.15
-              }
-            }
-          }}
-        >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {REVIEWS.map((review) => (
-            <motion.div
+            <div
               key={review.id}
-              variants={{
-                hidden: { y: 30, opacity: 0 },
-                visible: { y: 0, opacity: 1, transition: { type: "spring", stiffness: 80, damping: 15 } }
-              }}
-              whileHover={{ y: -6 }}
-              className="relative p-8 rounded-3xl bg-white/80 dark:bg-[#110326]/40 border border-violet-100/80 dark:border-violet-850 shadow-[0_8px_30px_rgba(139,92,246,0.03)] dark:shadow-none hover:shadow-[0_20px_45px_rgba(139,92,246,0.08)] backdrop-blur-md transition-all duration-300 flex flex-col group overflow-hidden"
+              className="relative p-8 rounded-3xl bg-white/80 dark:bg-[#110326]/40 border border-violet-100/80 dark:border-violet-850 shadow-[0_8px_30px_rgba(139,92,246,0.03)] dark:shadow-none hover:shadow-[0_20px_45px_rgba(139,92,246,0.08)] hover:-translate-y-1.5 backdrop-blur-md transition-all duration-300 flex flex-col group overflow-hidden"
             >
               
               {/* Radial Hover Glow Background */}
@@ -127,10 +108,9 @@ export default function Testimonials() {
                   </p>
                 </div>
               </div>
-
-            </motion.div>
+            </div>
           ))}
-        </motion.div>
+        </div>
 
       </div>
     </motion.section>
