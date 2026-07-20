@@ -21,34 +21,6 @@ import {
   LuArrowDown,
 } from "react-icons/lu";
 
-const MOCK_STATS = [
-  { label: "Total Users", value: "1,247", icon: <LuUsers className="h-5 w-5" />, trend: "+24", color: "violet" },
-  { label: "Destinations", value: "386", icon: <LuGlobe className="h-5 w-5" />, trend: "+12", color: "emerald" },
-  { label: "Active Trips", value: "89", icon: <LuLuggage className="h-5 w-5" />, trend: "+7", color: "amber" },
-  { label: "Reviews", value: "2,415", icon: <LuMessageSquare className="h-5 w-5" />, trend: "+52", color: "rose" },
-];
-
-const MOCK_USERS = [
-  { id: "u1", name: "Sarah Mitchell", email: "sarah@gmail.com", role: "user", status: "active", joined: "Jan 2026", trips: 5 },
-  { id: "u2", name: "James Park", email: "james@travel.co", role: "organizer", status: "active", joined: "Mar 2026", trips: 0 },
-  { id: "u3", name: "Emily Chen", email: "emily@outlook.com", role: "user", status: "active", joined: "Feb 2026", trips: 12 },
-  { id: "u4", name: "Ahmed Hassan", email: "ahmed@yahoo.com", role: "organizer", status: "banned", joined: "Dec 2025", trips: 0 },
-  { id: "u5", name: "Lisa Johnson", email: "lisa@gmail.com", role: "user", status: "active", joined: "Apr 2026", trips: 3 },
-];
-
-const MOCK_DESTINATIONS = [
-  { id: "d1", name: "Bali Paradise Resort", country: "Indonesia", category: "Beach", budget: "$150/day", rating: 4.8, views: 2400 },
-  { id: "d2", name: "Swiss Alpine Trek", country: "Switzerland", category: "Adventure", budget: "$280/day", rating: 4.6, views: 1800 },
-  { id: "d3", name: "Kyoto Temple Walk", country: "Japan", category: "Cultural", budget: "$120/day", rating: 4.9, views: 3200 },
-  { id: "d4", name: "Sahara Night Camp", country: "Morocco", category: "Adventure", budget: "$90/day", rating: 4.5, views: 1500 },
-];
-
-const MOCK_REVIEWS = [
-  { id: "r1", user: "Alex W.", destination: "Bali Paradise", rating: 5, comment: "Incredible sunsets and perfect vibes. Would visit again!", date: "1 day ago", flagged: false },
-  { id: "r2", user: "Mark T.", destination: "Swiss Alpine", rating: 2, comment: "Very overpriced and overcrowded. Not worth the hype.", date: "2 days ago", flagged: true },
-  { id: "r3", user: "Nina R.", destination: "Kyoto Temple", rating: 5, comment: "Peaceful and beautiful. A spiritual experience.", date: "3 days ago", flagged: false },
-];
-
 const colorMap = {
   violet: { bg: "bg-violet-500/10", text: "text-violet-600 dark:text-violet-400", trend: "text-violet-500" },
   rose: { bg: "bg-rose-500/10", text: "text-rose-600 dark:text-rose-400", trend: "text-rose-500" },
@@ -71,94 +43,93 @@ const item = {
   show: { opacity: 1, y: 0 },
 };
 
-export default function AdminOverview({ user }) {
+export default function AdminOverview({ user, destinations = [], trips = [], favorites = [], reviews = [], users = [], onMutate }) {
   const [modal, setModal] = useState({ open: false, title: "", message: "", variant: "danger", onConfirm: () => {} });
-  const [users, setUsers] = useState(MOCK_USERS);
-  const [destinations, setDestinations] = useState(MOCK_DESTINATIONS);
-  const [reviews, setReviews] = useState(MOCK_REVIEWS);
 
   const openModal = (title, message, variant, onConfirm) => {
     setModal({ open: true, title, message, variant, onConfirm });
   };
   const closeModal = () => setModal((m) => ({ ...m, open: false }));
 
+  const stats = [
+    { label: "Total Users", value: users.length.toString(), icon: <LuUsers className="h-5 w-5" />, trend: `+${users.length}`, color: "violet" },
+    { label: "Destinations", value: destinations.length.toString(), icon: <LuGlobe className="h-5 w-5" />, trend: `+${destinations.length}`, color: "emerald" },
+    { label: "Active Trips", value: trips.length.toString(), icon: <LuLuggage className="h-5 w-5" />, trend: `+${trips.length}`, color: "amber" },
+    { label: "Reviews", value: reviews.length.toString(), icon: <LuMessageSquare className="h-5 w-5" />, trend: `+${reviews.length}`, color: "rose" },
+  ];
+
   // User Actions
-  const handleBanUser = (userId) => {
-    const u = users.find((x) => x.id === userId);
-    const isBanned = u?.status === "banned";
+  const handleBanUser = (targetUser) => {
+    const isBanned = targetUser.status === "banned";
     openModal(
       isBanned ? "Unban User" : "Ban User",
-      `Are you sure you want to ${isBanned ? "unban" : "ban"} ${u?.name}? ${isBanned ? "They will regain access to the platform." : "They will lose access immediately."}`,
+      `Are you sure you want to ${isBanned ? "unban" : "ban"} ${targetUser.name}?`,
       isBanned ? "info" : "danger",
       () => {
-        setUsers((prev) => prev.map((x) => x.id === userId ? { ...x, status: isBanned ? "active" : "banned" } : x));
+        if (onMutate) onMutate("update", "user", { status: isBanned ? "active" : "banned" }, targetUser._id);
         closeModal();
       }
     );
   };
 
-  const handlePromoteUser = (userId) => {
-    const u = users.find((x) => x.id === userId);
-    const nextRole = u?.role === "user" ? "organizer" : u?.role === "organizer" ? "admin" : "user";
+  const handlePromoteUser = (targetUser) => {
+    const nextRole = targetUser.role === "user" ? "organizer" : targetUser.role === "organizer" ? "admin" : "user";
     openModal(
       "Change User Role",
-      `Promote ${u?.name} from "${u?.role}" to "${nextRole}"? This changes their permissions.`,
+      `Promote ${targetUser.name} to "${nextRole}"?`,
       "warning",
       () => {
-        setUsers((prev) => prev.map((x) => x.id === userId ? { ...x, role: nextRole } : x));
+        if (onMutate) onMutate("update-user-role", "user", { role: nextRole }, targetUser.id);
         closeModal();
       }
     );
   };
 
-  const handleDeleteUser = (userId) => {
-    const u = users.find((x) => x.id === userId);
+  const handleDeleteUser = (targetUser) => {
     openModal(
       "Delete User",
-      `Permanently delete ${u?.name}? This will remove all their data, trips, and reviews. This action cannot be undone.`,
+      `Permanently delete ${targetUser.name}? This will remove all their data.`,
       "danger",
       () => {
-        setUsers((prev) => prev.filter((x) => x.id !== userId));
+        if (onMutate) onMutate("delete", "user", {}, targetUser._id);
         closeModal();
       }
     );
   };
 
   // Destination Actions
-  const handleDeleteDestination = (destId) => {
-    const d = destinations.find((x) => x.id === destId);
+  const handleDeleteDestination = (dest) => {
     openModal(
       "Delete Destination",
-      `Permanently delete "${d?.name}"? All associated trips and reviews will also be removed.`,
+      `Permanently delete "${dest.title}"?`,
       "danger",
       () => {
-        setDestinations((prev) => prev.filter((x) => x.id !== destId));
+        if (onMutate) onMutate("delete", "destinations", {}, dest._id);
         closeModal();
       }
     );
   };
 
   // Review Actions
-  const handleDeleteReview = (reviewId) => {
-    const r = reviews.find((x) => x.id === reviewId);
+  const handleDeleteReview = (review) => {
     openModal(
       "Delete Review",
-      `Delete this review by ${r?.user}? "${r?.comment?.slice(0, 60)}..."`,
+      `Delete review by ${review.userName}?`,
       "danger",
       () => {
-        setReviews((prev) => prev.filter((x) => x.id !== reviewId));
+        if (onMutate) onMutate("delete", "reviews", {}, review._id);
         closeModal();
       }
     );
   };
 
-  const handleApproveReview = (reviewId) => {
+  const handleApproveReview = (review) => {
     openModal(
       "Approve Review",
       "Mark this review as approved and remove the flag?",
       "info",
       () => {
-        setReviews((prev) => prev.map((x) => x.id === reviewId ? { ...x, flagged: false } : x));
+        if (onMutate) onMutate("update", "reviews", { flagged: false }, review._id);
         closeModal();
       }
     );
@@ -189,7 +160,7 @@ export default function AdminOverview({ user }) {
 
       {/* Stats */}
       <motion.div variants={item} className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {MOCK_STATS.map((stat) => {
+        {stats.map((stat) => {
           const c = colorMap[stat.color];
           return (
             <div key={stat.label} className="bg-white dark:bg-[#110326]/40 border border-violet-100 dark:border-violet-900/30 rounded-xl p-4 flex flex-col gap-3">
@@ -217,14 +188,14 @@ export default function AdminOverview({ user }) {
           <table className="w-full min-w-[640px]">
             <thead>
               <tr className="border-b border-violet-100 dark:border-violet-900/30">
-                {["User", "Role", "Status", "Joined", "Trips", "Actions"].map((h) => (
+                {["User", "Role", "Status", "Actions"].map((h) => (
                   <th key={h} className="text-left text-[10px] font-black text-violet-500/60 dark:text-violet-400/60 uppercase tracking-wider pb-3 px-2">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {users.map((u) => (
-                <tr key={u.id} className="border-b border-violet-100/50 dark:border-violet-900/20 last:border-0">
+              {users.slice(0, 3).map((u) => (
+                <tr key={u._id} className="border-b border-violet-100/50 dark:border-violet-900/20 last:border-0">
                   <td className="py-3 px-2">
                     <div>
                       <p className="text-xs font-bold text-violet-955 dark:text-white">{u.name}</p>
@@ -232,33 +203,31 @@ export default function AdminOverview({ user }) {
                     </div>
                   </td>
                   <td className="py-3 px-2">
-                    <span className={`text-[9px] font-black px-2 py-1 rounded-full border capitalize ${roleBadge[u.role]}`}>{u.role}</span>
+                    <span className={`text-[9px] font-black px-2 py-1 rounded-full border capitalize ${roleBadge[u.role || "user"]}`}>{u.role || "user"}</span>
                   </td>
                   <td className="py-3 px-2">
-                    <span className={`text-[9px] font-black px-2 py-1 rounded-full border ${u.status === "active" ? "bg-emerald-500/10 text-emerald-500 border-emerald-500/20" : "bg-rose-500/10 text-rose-500 border-rose-500/20"}`}>
-                      {u.status}
+                    <span className={`text-[9px] font-black px-2 py-1 rounded-full border ${u.status === "banned" ? "bg-rose-500/10 text-rose-500 border-rose-500/20" : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"}`}>
+                      {u.status || "active"}
                     </span>
                   </td>
-                  <td className="py-3 px-2 text-[10px] font-semibold text-violet-600/60 dark:text-violet-400/60">{u.joined}</td>
-                  <td className="py-3 px-2 text-xs font-bold text-violet-955 dark:text-white">{u.trips}</td>
                   <td className="py-3 px-2">
                     <div className="flex items-center gap-1.5">
                       <button
-                        onClick={() => handlePromoteUser(u.id)}
+                        onClick={() => handlePromoteUser(u)}
                         title="Change Role"
                         className="h-7 w-7 rounded-lg bg-violet-500/10 hover:bg-violet-500/20 flex items-center justify-center text-violet-500 transition-colors cursor-pointer"
                       >
                         <LuArrowUp className="h-3.5 w-3.5" />
                       </button>
                       <button
-                        onClick={() => handleBanUser(u.id)}
+                        onClick={() => handleBanUser(u)}
                         title={u.status === "banned" ? "Unban" : "Ban"}
                         className="h-7 w-7 rounded-lg bg-amber-500/10 hover:bg-amber-500/20 flex items-center justify-center text-amber-500 transition-colors cursor-pointer"
                       >
                         <LuBan className="h-3.5 w-3.5" />
                       </button>
                       <button
-                        onClick={() => handleDeleteUser(u.id)}
+                        onClick={() => handleDeleteUser(u)}
                         title="Delete"
                         className="h-7 w-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer"
                       >
@@ -282,41 +251,33 @@ export default function AdminOverview({ user }) {
           <table className="w-full min-w-[640px]">
             <thead>
               <tr className="border-b border-violet-100 dark:border-violet-900/30">
-                {["Destination", "Category", "Budget", "Rating", "Views", "Actions"].map((h) => (
+                {["Destination", "Category", "Budget", "Rating", "Actions"].map((h) => (
                   <th key={h} className="text-left text-[10px] font-black text-violet-500/60 dark:text-violet-400/60 uppercase tracking-wider pb-3 px-2">{h}</th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {destinations.map((d) => (
-                <tr key={d.id} className="border-b border-violet-100/50 dark:border-violet-900/20 last:border-0">
+              {destinations.slice(0, 3).map((d) => (
+                <tr key={d._id} className="border-b border-violet-100/50 dark:border-violet-900/20 last:border-0">
                   <td className="py-3 px-2">
                     <div>
-                      <p className="text-xs font-bold text-violet-955 dark:text-white">{d.name}</p>
+                      <p className="text-xs font-bold text-violet-955 dark:text-white">{d.title}</p>
                       <p className="text-[10px] text-violet-600/50 dark:text-violet-400/50">{d.country}</p>
                     </div>
                   </td>
                   <td className="py-3 px-2">
                     <span className="text-[10px] font-black px-2 py-1 rounded-full bg-violet-500/10 text-violet-500 border border-violet-500/20">{d.category}</span>
                   </td>
-                  <td className="py-3 px-2 text-xs font-bold text-violet-955 dark:text-white">{d.budget}</td>
+                  <td className="py-3 px-2 text-xs font-bold text-violet-955 dark:text-white">${d.budget}</td>
                   <td className="py-3 px-2">
                     <span className="text-xs font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
                       <LuStar className="h-3 w-3" />{d.rating}
                     </span>
                   </td>
                   <td className="py-3 px-2">
-                    <span className="text-xs font-semibold text-violet-600/60 dark:text-violet-400/60 flex items-center gap-1">
-                      <LuEye className="h-3 w-3" />{d.views.toLocaleString()}
-                    </span>
-                  </td>
-                  <td className="py-3 px-2">
                     <div className="flex items-center gap-1.5">
-                      <button title="Edit" className="h-7 w-7 rounded-lg bg-violet-500/10 hover:bg-violet-500/20 flex items-center justify-center text-violet-500 transition-colors cursor-pointer">
-                        <LuPencil className="h-3.5 w-3.5" />
-                      </button>
                       <button
-                        onClick={() => handleDeleteDestination(d.id)}
+                        onClick={() => handleDeleteDestination(d)}
                         title="Delete"
                         className="h-7 w-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer"
                       >
@@ -337,53 +298,56 @@ export default function AdminOverview({ user }) {
           <LuMessageSquare className="h-4 w-4 text-violet-500" /> Review Moderation
         </h2>
         <div className="flex flex-col gap-3">
-          {reviews.map((r) => (
-            <div
-              key={r.id}
-              className={`flex items-start gap-3 p-4 rounded-xl border ${
-                r.flagged
-                  ? "bg-rose-50/50 dark:bg-rose-950/10 border-rose-200/50 dark:border-rose-900/30"
-                  : "bg-violet-50/50 dark:bg-violet-950/20 border-violet-100/50 dark:border-violet-900/20"
-              }`}
-            >
-              <div className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 ${r.flagged ? "bg-rose-500/10" : "bg-violet-500/10"}`}>
-                <LuMessageSquare className={`h-3.5 w-3.5 ${r.flagged ? "text-rose-500" : "text-violet-500"}`} />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 flex-wrap">
-                  <p className="text-xs font-black text-violet-955 dark:text-white">{r.user}</p>
-                  <span className="text-[10px] text-violet-600/50 dark:text-violet-400/50">on {r.destination}</span>
+          {reviews.slice(0, 3).map((r) => {
+            const dest = destinations.find(d => d._id === r.destinationId);
+            return (
+              <div
+                key={r._id}
+                className={`flex items-start gap-3 p-4 rounded-xl border ${
+                  r.flagged
+                    ? "bg-rose-50/50 dark:bg-rose-950/10 border-rose-200/50 dark:border-rose-900/30"
+                    : "bg-violet-50/50 dark:bg-violet-950/20 border-violet-100/50 dark:border-violet-900/20"
+                }`}
+              >
+                <div className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 ${r.flagged ? "bg-rose-500/10" : "bg-violet-500/10"}`}>
+                  <LuMessageSquare className={`h-3.5 w-3.5 ${r.flagged ? "text-rose-500" : "text-violet-500"}`} />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <p className="text-xs font-black text-violet-955 dark:text-white">{r.userName || "Anonymous"}</p>
+                    <span className="text-[10px] text-violet-600/50 dark:text-violet-400/50">on {dest?.title || "Destination"}</span>
+                    {r.flagged && (
+                      <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-500 border border-rose-500/20">⚠ Flagged</span>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-0.5 mt-0.5">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <LuStar key={i} className={`h-3 w-3 ${i < (r.rating || 5) ? "text-amber-500 fill-amber-500" : "text-violet-200 dark:text-violet-800"}`} />
+                    ))}
+                  </div>
+                  <p className="text-[10px] font-semibold text-violet-800/60 dark:text-violet-300/60 mt-1">{r.comment}</p>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
                   {r.flagged && (
-                    <span className="text-[9px] font-black px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-500 border border-rose-500/20">⚠ Flagged</span>
+                    <button
+                      onClick={() => handleApproveReview(r)}
+                      title="Approve"
+                      className="h-7 w-7 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 flex items-center justify-center text-emerald-500 transition-colors cursor-pointer"
+                    >
+                      <LuCheck className="h-3.5 w-3.5" />
+                    </button>
                   )}
-                </div>
-                <div className="flex items-center gap-0.5 mt-0.5">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <LuStar key={i} className={`h-3 w-3 ${i < r.rating ? "text-amber-500 fill-amber-500" : "text-violet-200 dark:text-violet-800"}`} />
-                  ))}
-                </div>
-                <p className="text-[10px] font-semibold text-violet-800/60 dark:text-violet-300/60 mt-1">{r.comment}</p>
-              </div>
-              <div className="flex items-center gap-1.5 shrink-0">
-                {r.flagged && (
                   <button
-                    onClick={() => handleApproveReview(r.id)}
-                    title="Approve"
-                    className="h-7 w-7 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 flex items-center justify-center text-emerald-500 transition-colors cursor-pointer"
+                    onClick={() => handleDeleteReview(r)}
+                    title="Delete"
+                    className="h-7 w-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer"
                   >
-                    <LuCheck className="h-3.5 w-3.5" />
+                    <LuTrash2 className="h-3.5 w-3.5" />
                   </button>
-                )}
-                <button
-                  onClick={() => handleDeleteReview(r.id)}
-                  title="Delete"
-                  className="h-7 w-7 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 flex items-center justify-center text-rose-500 transition-colors cursor-pointer"
-                >
-                  <LuTrash2 className="h-3.5 w-3.5" />
-                </button>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </motion.div>
     </motion.div>

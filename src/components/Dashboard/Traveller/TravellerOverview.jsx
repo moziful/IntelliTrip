@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import {
   LuMapPin,
@@ -12,25 +12,6 @@ import {
   LuDollarSign,
   LuGlobe,
 } from "react-icons/lu";
-
-const MOCK_STATS = [
-  { label: "Total Trips", value: "12", icon: <LuLuggage className="h-5 w-5" />, trend: "+3", color: "violet" },
-  { label: "Saved Places", value: "28", icon: <LuHeart className="h-5 w-5" />, trend: "+5", color: "rose" },
-  { label: "Countries", value: "7", icon: <LuGlobe className="h-5 w-5" />, trend: "+1", color: "emerald" },
-  { label: "AI Plans", value: "15", icon: <LuSparkles className="h-5 w-5" />, trend: "+4", color: "amber" },
-];
-
-const MOCK_TRIPS = [
-  { id: 1, destination: "Santorini, Greece", dates: "Aug 15 - Aug 22", budget: "$2,400", status: "upcoming", image: "🇬🇷" },
-  { id: 2, destination: "Kyoto, Japan", dates: "Sep 5 - Sep 12", budget: "$3,100", status: "planned", image: "🇯🇵" },
-  { id: 3, destination: "Banff, Canada", dates: "Oct 1 - Oct 7", budget: "$1,800", status: "planned", image: "🇨🇦" },
-];
-
-const MOCK_RECENT_ITINERARIES = [
-  { id: 1, title: "5-Day Bali Adventure", createdAt: "2 days ago", style: "Adventure" },
-  { id: 2, title: "Paris Cultural Tour", createdAt: "5 days ago", style: "Cultural" },
-  { id: 3, title: "Tokyo Budget Trip", createdAt: "1 week ago", style: "Budget" },
-];
 
 const colorMap = {
   violet: { bg: "bg-violet-500/10", text: "text-violet-600 dark:text-violet-400", trend: "text-violet-500" },
@@ -54,7 +35,14 @@ const item = {
   show: { opacity: 1, y: 0 },
 };
 
-export default function TravellerOverview({ user }) {
+export default function TravellerOverview({ user, destinations = [], trips = [], favorites = [], reviews = [] }) {
+  const stats = [
+    { label: "Total Trips", value: trips.length.toString(), icon: <LuLuggage className="h-5 w-5" />, trend: `+${trips.filter(t => t.status === "upcoming").length}`, color: "violet" },
+    { label: "Saved Places", value: favorites.length.toString(), icon: <LuHeart className="h-5 w-5" />, trend: `+${favorites.length}`, color: "rose" },
+    { label: "Countries", value: [...new Set(destinations.map(d => d.country))].length.toString() || "0", icon: <LuGlobe className="h-5 w-5" />, trend: "+1", color: "emerald" },
+    { label: "Total Places", value: destinations.length.toString(), icon: <LuSparkles className="h-5 w-5" />, trend: `+${destinations.length}`, color: "amber" },
+  ];
+
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="flex flex-col gap-6">
       {/* Welcome */}
@@ -69,7 +57,7 @@ export default function TravellerOverview({ user }) {
 
       {/* Stats Grid */}
       <motion.div variants={item} className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        {MOCK_STATS.map((stat) => {
+        {stats.map((stat) => {
           const c = colorMap[stat.color];
           return (
             <div
@@ -100,15 +88,14 @@ export default function TravellerOverview({ user }) {
         <motion.div variants={item} className="lg:col-span-3 bg-white dark:bg-[#110326]/40 border border-violet-100 dark:border-violet-900/30 rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xs font-black text-violet-955 dark:text-white uppercase tracking-wider">Upcoming Trips</h2>
-            <span className="text-[10px] font-bold text-violet-500 cursor-pointer hover:underline">View All</span>
           </div>
           <div className="flex flex-col gap-3">
-            {MOCK_TRIPS.map((trip) => (
+            {trips.slice(0, 3).map((trip) => (
               <div
-                key={trip.id}
+                key={trip._id}
                 className="flex items-center gap-4 p-3 rounded-xl bg-violet-50/50 dark:bg-violet-950/20 border border-violet-100/50 dark:border-violet-900/20"
               >
-                <div className="text-2xl w-10 text-center shrink-0">{trip.image}</div>
+                <div className="text-2xl w-10 text-center shrink-0">✈️</div>
                 <div className="flex-1 min-w-0">
                   <p className="text-xs font-black text-violet-955 dark:text-white truncate">{trip.destination}</p>
                   <div className="flex items-center gap-2 mt-0.5">
@@ -120,32 +107,34 @@ export default function TravellerOverview({ user }) {
                     </span>
                   </div>
                 </div>
-                <span className={`text-[9px] font-black px-2 py-1 rounded-full border capitalize ${statusBadge[trip.status]}`}>
+                <span className={`text-[9px] font-black px-2 py-1 rounded-full border capitalize ${statusBadge[trip.status] || statusBadge.planned}`}>
                   {trip.status}
                 </span>
               </div>
             ))}
+            {trips.length === 0 && (
+              <p className="text-xs text-violet-500/60 text-center py-6">No trips planned yet.</p>
+            )}
           </div>
         </motion.div>
 
         {/* Recent AI Itineraries */}
         <motion.div variants={item} className="lg:col-span-2 bg-white dark:bg-[#110326]/40 border border-violet-100 dark:border-violet-900/30 rounded-xl p-5">
           <div className="flex items-center justify-between mb-4">
-            <h2 className="text-xs font-black text-violet-955 dark:text-white uppercase tracking-wider">AI Itineraries</h2>
-            <span className="text-[10px] font-bold text-violet-500 cursor-pointer hover:underline">View All</span>
+            <h2 className="text-xs font-black text-violet-955 dark:text-white uppercase tracking-wider">Top Destinations</h2>
           </div>
           <div className="flex flex-col gap-3">
-            {MOCK_RECENT_ITINERARIES.map((it) => (
+            {destinations.slice(0, 3).map((dest) => (
               <div
-                key={it.id}
+                key={dest._id}
                 className="flex items-center gap-3 p-3 rounded-xl bg-violet-50/50 dark:bg-violet-950/20 border border-violet-100/50 dark:border-violet-900/20"
               >
                 <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-violet-500 to-indigo-500 flex items-center justify-center shrink-0">
                   <LuSparkles className="h-4 w-4 text-white" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-black text-violet-955 dark:text-white truncate">{it.title}</p>
-                  <p className="text-[10px] font-semibold text-violet-600/50 dark:text-violet-400/50">{it.style} • {it.createdAt}</p>
+                  <p className="text-xs font-black text-violet-955 dark:text-white truncate">{dest.title}</p>
+                  <p className="text-[10px] font-semibold text-violet-600/50 dark:text-violet-400/50">{dest.category} • Budget ${dest.budget}</p>
                 </div>
               </div>
             ))}

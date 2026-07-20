@@ -94,7 +94,7 @@ export function AuthProvider({ children }) {
     ? { ...session.user, role: customRole || session.user.role || "user" }
     : customRole 
       ? {
-          id: "demo-user-id",
+          id: customRole === "admin" ? "demo-admin-id" : customRole === "organizer" ? "demo-organizer-id" : "demo-user-id",
           name: `Demo ${customRole.charAt(0).toUpperCase() + customRole.slice(1)}`,
           email: `${customRole}@demo.intellitrip.com`,
           role: customRole,

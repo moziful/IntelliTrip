@@ -59,17 +59,36 @@ const MOCK_DESTINATIONS = [
 
 export default function PopularDestinations() {
   const [sortBy, setSortBy] = useState("rating"); // "rating" | "bookings" | "season"
+  const [destinations, setDestinations] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  React.useEffect(() => {
+    const loadDestinations = async () => {
+      try {
+        const res = await fetch("/api/dashboard");
+        const data = await res.json();
+        if (data.destinations) {
+          setDestinations(data.destinations);
+        }
+      } catch (e) {
+        console.error("Failed to load global popular destinations:", e);
+      } finally {
+        setLoading(false);
+      }
+    };
+    loadDestinations();
+  }, []);
 
   // Dynamic sorting logic
-  const sortedDestinations = [...MOCK_DESTINATIONS].sort((a, b) => {
+  const sortedDestinations = [...destinations].sort((a, b) => {
     if (sortBy === "rating") {
-      return b.rating - a.rating;
+      return (b.rating || 0) - (a.rating || 0);
     }
     if (sortBy === "bookings") {
-      return b.bookings - a.bookings;
+      return (b.bookings || 0) - (a.bookings || 0);
     }
     if (sortBy === "season") {
-      return a.season.localeCompare(b.season);
+      return (a.bestSeason || "").localeCompare(b.bestSeason || "");
     }
     return 0;
   });
@@ -166,119 +185,132 @@ export default function PopularDestinations() {
         </div>
 
         {/* Cards Grid with Staggered Framer Motion and Layout shifting */}
-        <motion.div 
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-          variants={{
-            hidden: { opacity: 0 },
-            visible: {
-              opacity: 1,
-              transition: {
-                staggerChildren: 0.1
-              }
-            }
-          }}
-        >
-          {sortedDestinations.map((dest) => (
-            <motion.div
-              key={dest.id}
-              layout
-              variants={{
-                hidden: { y: 24, opacity: 0 },
-                visible: {
-                  y: 0,
-                  opacity: 1,
-                  transition: { type: "spring", stiffness: 100, damping: 15 }
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="flex flex-col h-[380px] bg-white dark:bg-[#110326]/50 border border-violet-100/80 dark:border-violet-800/40 rounded-2xl animate-pulse p-5 gap-4">
+                <div className="h-48 w-full bg-violet-100 dark:bg-violet-900/30 rounded-xl" />
+                <div className="h-5 w-3/4 bg-violet-100 dark:bg-violet-900/30 rounded-lg" />
+                <div className="h-4 w-1/2 bg-violet-100 dark:bg-violet-900/30 rounded-lg" />
+                <div className="h-10 w-full bg-violet-100 dark:bg-violet-900/30 rounded-xl mt-auto" />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <motion.div 
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-50px" }}
+            variants={{
+              hidden: { opacity: 0 },
+              visible: {
+                opacity: 1,
+                transition: {
+                  staggerChildren: 0.1
                 }
-              }}
-              transition={{
-                layout: { type: "spring", stiffness: 300, damping: 30 }
-              }}
-              className="flex"
-            >
-              <Link
-                href={`/explore/${dest.id}`}
-                className="flex flex-col w-full bg-white dark:bg-[#110326]/50 border border-violet-100/80 dark:border-violet-800/40 rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(139,92,246,0.04)] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(139,92,246,0.12)] hover:border-violet-500/30 dark:hover:border-violet-500/20 transition-all duration-300 group cursor-pointer"
+              }
+            }}
+          >
+            {sortedDestinations.map((dest) => (
+              <motion.div
+                key={dest._id}
+                layout
+                variants={{
+                  hidden: { y: 24, opacity: 0 },
+                  visible: {
+                    y: 0,
+                    opacity: 1,
+                    transition: { type: "spring", stiffness: 100, damping: 15 }
+                  }
+                }}
+                transition={{
+                  layout: { type: "spring", stiffness: 300, damping: 30 }
+                }}
+                className="flex"
               >
-                {/* Image Container */}
-                <div className="relative w-full h-48 overflow-hidden bg-violet-50 dark:bg-violet-900/20">
-                  <Image
-                    src={dest.image}
-                    alt={dest.name}
-                    fill
-                    className="object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  
-                  {/* Floating Category Badge */}
-                  <span className="absolute z-10 top-3 left-3 bg-white/95 dark:bg-[#110326]/90 backdrop-blur-md text-[10px] font-bold text-violet-600 dark:text-violet-400 px-2.5 py-0.5 rounded-full border border-violet-200/20">
-                    {dest.category}
-                  </span>
+                <Link
+                  href={`/explore/${dest._id}`}
+                  className="flex flex-col w-full bg-white dark:bg-[#110326]/50 border border-violet-100/80 dark:border-violet-800/40 rounded-2xl overflow-hidden shadow-[0_8px_30px_rgba(139,92,246,0.04)] hover:-translate-y-1.5 hover:shadow-[0_20px_40px_rgba(139,92,246,0.12)] hover:border-violet-500/30 dark:hover:border-violet-500/20 transition-all duration-300 group cursor-pointer"
+                >
+                  {/* Image Container */}
+                  <div className="relative w-full h-48 overflow-hidden bg-violet-50 dark:bg-violet-900/20">
+                    <Image
+                      src={dest.imageUrls?.[0] || "https://images.unsplash.com/photo-1506744038136-46273834b3fb"}
+                      alt={dest.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    />
+                    
+                    {/* Floating Category Badge */}
+                    <span className="absolute z-10 top-3 left-3 bg-white/95 dark:bg-[#110326]/90 backdrop-blur-md text-[10px] font-bold text-violet-600 dark:text-violet-400 px-2.5 py-0.5 rounded-full border border-violet-200/20">
+                      {dest.category}
+                    </span>
 
-                  {/* Floating Bookings Badge */}
-                  <div className="absolute z-10 bottom-3 left-3 flex items-center gap-1 bg-white/95 dark:bg-[#110326]/90 backdrop-blur-md text-[10px] font-extrabold text-violet-600 dark:text-violet-300 px-2.5 py-0.5 rounded-full border border-violet-200/20">
-                    <LuFlame className="h-3 w-3 text-amber-500 fill-amber-500" />
-                    <span>{dest.bookings.toLocaleString()} booked</span>
-                  </div>
+                    {/* Floating Bookings Badge */}
+                    <div className="absolute z-10 bottom-3 left-3 flex items-center gap-1 bg-white/95 dark:bg-[#110326]/90 backdrop-blur-md text-[10px] font-extrabold text-violet-600 dark:text-violet-300 px-2.5 py-0.5 rounded-full border border-violet-200/20">
+                      <LuFlame className="h-3 w-3 text-amber-500 fill-amber-500" />
+                      <span>{(dest.bookings || 0).toLocaleString()} booked</span>
+                    </div>
 
-                  {/* Floating Rating Badge */}
-                  <div className="absolute z-10 top-3 right-3 flex items-center gap-1 bg-white/95 dark:bg-[#110326]/90 backdrop-blur-md text-xs font-black text-amber-500 px-2 py-0.5 rounded-full border border-violet-200/20">
-                    <LuStar className="h-3 w-3 fill-amber-500" />
-                    <span>{dest.rating}</span>
-                  </div>
-                </div>
-
-                {/* Card Details */}
-                <div className="p-5 flex flex-col flex-1 gap-4">
-                  
-                  {/* Location Title */}
-                  <div className="flex flex-col gap-1">
-                    <h3 className="text-lg font-bold text-violet-955 dark:text-white truncate">
-                      {dest.name}
-                    </h3>
-                    <div className="flex items-center gap-1 text-xs text-violet-600 dark:text-violet-400 font-semibold">
-                      <LuMapPin className="h-3.5 w-3.5 shrink-0" />
-                      <span>{dest.country}</span>
+                    {/* Floating Rating Badge */}
+                    <div className="absolute z-10 top-3 right-3 flex items-center gap-1 bg-white/95 dark:bg-[#110326]/90 backdrop-blur-md text-xs font-black text-amber-500 px-2 py-0.5 rounded-full border border-violet-200/20">
+                      <LuStar className="h-3 w-3 fill-amber-500" />
+                      <span>{dest.rating || "5.0"}</span>
                     </div>
                   </div>
 
-                  {/* Description */}
-                  <p className="text-xs text-violet-800/80 dark:text-violet-200/70 leading-relaxed line-clamp-2">
-                    {dest.description}
-                  </p>
-
-                  {/* Grid Divider */}
-                  <div className="h-px bg-violet-100 dark:bg-violet-900/30 w-full mt-auto" />
-
-                  {/* Card Footer Metrics */}
-                  <div className="flex items-center justify-between">
-                    <div className="flex flex-col gap-0.5">
-                      <span className="text-[10px] font-bold text-violet-500/80 dark:text-violet-400 uppercase tracking-wider">Est. Budget</span>
-                      <div className="flex items-center text-sm font-black text-violet-855 dark:text-violet-300">
-                        <LuDollarSign className="h-3.5 w-3.5 shrink-0 -mr-0.5" />
-                        <span>{dest.budget}</span>
+                  {/* Card Details */}
+                  <div className="p-5 flex flex-col flex-1 gap-4">
+                    
+                    {/* Location Title */}
+                    <div className="flex flex-col gap-1">
+                      <h3 className="text-lg font-bold text-violet-955 dark:text-white truncate">
+                        {dest.title}
+                      </h3>
+                      <div className="flex items-center gap-1 text-xs text-violet-600 dark:text-violet-400 font-semibold">
+                        <LuMapPin className="h-3.5 w-3.5 shrink-0" />
+                        <span>{dest.city ? `${dest.city}, ${dest.country}` : dest.country}</span>
                       </div>
                     </div>
 
-                    <div className="flex flex-col gap-0.5 items-end">
-                      <span className="text-[10px] font-bold text-violet-500/80 dark:text-violet-400 uppercase tracking-wider">Best Season</span>
-                      <div className="flex items-center gap-1 text-xs font-extrabold text-violet-855 dark:text-violet-200">
-                        <LuCalendar className="h-3.5 w-3.5 text-violet-500" />
-                        <span>{dest.season}</span>
+                    {/* Description */}
+                    <p className="text-xs text-violet-800/80 dark:text-violet-200/70 leading-relaxed line-clamp-2">
+                      {dest.shortDescription || dest.description}
+                    </p>
+
+                    {/* Grid Divider */}
+                    <div className="h-px bg-violet-100 dark:bg-violet-900/30 w-full mt-auto" />
+
+                    {/* Card Footer Metrics */}
+                    <div className="flex items-center justify-between">
+                      <div className="flex flex-col gap-0.5">
+                        <span className="text-[10px] font-bold text-violet-500/80 dark:text-violet-400 uppercase tracking-wider">Est. Budget</span>
+                        <div className="flex items-center text-sm font-black text-violet-855 dark:text-violet-300">
+                          <LuDollarSign className="h-3.5 w-3.5 shrink-0 -mr-0.5" />
+                          <span>{dest.budget}</span>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col gap-0.5 items-end">
+                        <span className="text-[10px] font-bold text-violet-500/80 dark:text-violet-400 uppercase tracking-wider">Best Season</span>
+                        <div className="flex items-center gap-1 text-xs font-extrabold text-violet-855 dark:text-violet-200">
+                          <LuCalendar className="h-3.5 w-3.5 text-violet-500" />
+                          <span>{dest.bestSeason}</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  {/* Action CTA Styled Div (Group hover transition) */}
-                  <div className="w-full text-center text-xs font-bold rounded-xl bg-violet-100/70 text-violet-750 group-hover:bg-violet-600 group-hover:text-white dark:bg-violet-900/40 dark:text-violet-300 dark:group-hover:bg-violet-500 dark:group-hover:text-violet-955 py-2.5 shadow-sm transition-all duration-200">
-                    View Details
+                    {/* Action CTA Styled Div (Group hover transition) */}
+                    <div className="w-full text-center text-xs font-bold rounded-xl bg-violet-100/70 text-violet-750 group-hover:bg-violet-600 group-hover:text-white dark:bg-violet-900/40 dark:text-violet-300 dark:group-hover:bg-violet-500 dark:group-hover:text-violet-955 py-2.5 shadow-sm transition-all duration-200">
+                      View Details
+                    </div>
                   </div>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
+                </Link>
+              </motion.div>
+            ))}
+          </motion.div>
+        )}
 
       </div>
     </section>
