@@ -131,7 +131,7 @@ export default function TravelStats() {
           {STATS_CARDS.map((card) => (
             <div
               key={card.id}
-              className="relative p-6 rounded-3xl bg-white dark:bg-[#110326]/40 border border-violet-100/80 dark:border-violet-850 shadow-[0_8px_30px_rgba(139,92,246,0.03)] dark:shadow-none hover:shadow-[0_20px_45px_rgba(139,92,246,0.08)] hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between"
+              className="relative p-6 rounded-2xl bg-white dark:bg-[#110326]/40 border border-violet-100/80 dark:border-violet-850 shadow-[0_8px_30px_rgba(139,92,246,0.03)] dark:shadow-none hover:shadow-[0_20px_45px_rgba(139,92,246,0.08)] hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between"
             >
               <div>
                 {/* Glowing Icon Frame */}

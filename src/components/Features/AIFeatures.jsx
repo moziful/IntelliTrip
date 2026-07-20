@@ -82,7 +82,7 @@ export default function AIFeatures() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`text-left w-full p-6 rounded-3xl border transition-all duration-300 relative focus:outline-none cursor-pointer flex gap-4 group ${
+                  className={`text-left w-full p-6 rounded-2xl border transition-all duration-300 relative focus:outline-none cursor-pointer flex gap-4 group ${
                     isActive 
                       ? "border-violet-500/30 dark:border-violet-500/20" 
                       : "border-violet-500/10 dark:border-violet-500/5 hover:border-violet-500/25"
@@ -92,7 +92,7 @@ export default function AIFeatures() {
                   {isActive && (
                     <motion.div
                       layoutId="activeTabBackground"
-                      className="absolute inset-0 bg-white dark:bg-[#110326]/80 rounded-3xl border border-violet-500/20 dark:border-violet-500/10 shadow-lg shadow-violet-500/5 -z-10"
+                      className="absolute inset-0 bg-white dark:bg-[#110326]/80 rounded-2xl border border-violet-500/20 dark:border-violet-500/10 shadow-lg shadow-violet-500/5 -z-10"
                       transition={{ type: "spring", stiffness: 300, damping: 25 }}
                     />
                   )}
@@ -143,7 +143,7 @@ export default function AIFeatures() {
 
           {/* Right Column: Visualizer Displays (Slide in from Right) */}
           <motion.div 
-            className="lg:col-span-6 flex items-center justify-center relative min-h-[380px] bg-violet-50/30 dark:bg-violet-950/10 border border-violet-200/30 dark:border-violet-800/10 p-6 sm:p-8 rounded-[36px] overflow-hidden backdrop-blur-sm shadow-inner shadow-violet-500/5"
+            className="lg:col-span-6 flex items-center justify-center relative min-h-[380px] bg-violet-50/30 dark:bg-violet-950/10 border border-violet-200/30 dark:border-violet-800/10 p-6 sm:p-8 rounded-2xl overflow-hidden backdrop-blur-sm shadow-inner shadow-violet-500/5"
             initial={{ x: 30, opacity: 0 }}
             whileInView={{ x: 0, opacity: 1 }}
             viewport={{ once: true }}

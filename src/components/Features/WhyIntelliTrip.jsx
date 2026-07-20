@@ -60,7 +60,7 @@ export default function WhyIntelliTrip() {
           {FEATURES.map((feat) => (
             <div
               key={feat.id}
-              className="relative p-8 rounded-3xl bg-white dark:bg-[#110326]/40 border border-violet-100/80 dark:border-violet-800/40 shadow-[0_8px_30px_rgba(139,92,246,0.03)] dark:shadow-none hover:shadow-[0_20px_45px_rgba(139,92,246,0.08)] hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden"
+              className="relative p-8 rounded-2xl bg-white dark:bg-[#110326]/40 border border-violet-100/80 dark:border-violet-800/40 shadow-[0_8px_30px_rgba(139,92,246,0.03)] dark:shadow-none hover:shadow-[0_20px_45px_rgba(139,92,246,0.08)] hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden"
             >
               {/* Radial Hover Glow Background */}
               <div 

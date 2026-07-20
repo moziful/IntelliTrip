@@ -81,7 +81,7 @@ export default function FAQ() {
               return (
                 <div
                   key={item.id}
-                  className="rounded-3xl border border-violet-100/80 dark:border-violet-850 bg-white/70 dark:bg-[#110326]/40 backdrop-blur-md overflow-hidden transition-all duration-300 shadow-[0_8px_30px_rgba(139,92,246,0.02)]"
+                  className="rounded-2xl border border-violet-100/80 dark:border-violet-850 bg-white/70 dark:bg-[#110326]/40 backdrop-blur-md overflow-hidden transition-all duration-300 shadow-[0_8px_30px_rgba(139,92,246,0.02)]"
                 >
                   <button
                     onClick={() => toggleFAQ(item.id)}

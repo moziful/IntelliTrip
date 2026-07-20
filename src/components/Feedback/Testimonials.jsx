@@ -63,7 +63,7 @@ export default function Testimonials() {
           {REVIEWS.map((review) => (
             <div
               key={review.id}
-              className="relative p-8 rounded-3xl bg-white/80 dark:bg-[#110326]/40 border border-violet-100/80 dark:border-violet-850 shadow-[0_8px_30px_rgba(139,92,246,0.03)] dark:shadow-none hover:shadow-[0_20px_45px_rgba(139,92,246,0.08)] hover:-translate-y-1.5 backdrop-blur-md transition-all duration-300 flex flex-col group overflow-hidden"
+              className="relative p-8 rounded-2xl bg-white/80 dark:bg-[#110326]/40 border border-violet-100/80 dark:border-violet-850 shadow-[0_8px_30px_rgba(139,92,246,0.03)] dark:shadow-none hover:shadow-[0_20px_45px_rgba(139,92,246,0.08)] hover:-translate-y-1.5 backdrop-blur-md transition-all duration-300 flex flex-col group overflow-hidden"
             >
               
               {/* Radial Hover Glow Background */}
