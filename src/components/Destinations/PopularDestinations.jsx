@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { LuMapPin, LuStar, LuCompass, LuCalendar, LuDollarSign, LuFlame } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 
 const MOCK_DESTINATIONS = [
   {
@@ -78,7 +78,7 @@ export default function PopularDestinations() {
     <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-transparent">
       <div className="mx-auto max-w-7xl">
         
-        {/* Section Header (Framer Motion Slide-In) */}
+        {/* Section Header */}
         <motion.div 
           className="flex flex-col items-center text-center space-y-3 mb-8"
           initial={{ y: -20, opacity: 0 }}
@@ -99,45 +99,73 @@ export default function PopularDestinations() {
         </motion.div>
 
         {/* Sorting Toggles Bar */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10 bg-violet-50/50 dark:bg-violet-950/20 border border-violet-200/40 dark:border-violet-800/20 p-1.5 rounded-2xl w-max mx-auto shadow-sm animate-float-slow">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-10 bg-violet-50/50 dark:bg-violet-950/20 border border-violet-200/40 dark:border-violet-800/20 p-1.5 rounded-2xl w-max mx-auto shadow-sm relative">
+          
           <button
             onClick={() => setSortBy("rating")}
-            className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-              sortBy === "rating"
-                ? "bg-white dark:bg-violet-950 text-violet-650 dark:text-violet-300 border border-violet-500/20 shadow-md shadow-violet-500/5"
-                : "text-violet-800/80 dark:text-violet-200/80 hover:text-violet-600 dark:hover:text-violet-300 border border-transparent"
-            }`}
+            className="px-4 py-2 text-xs font-black rounded-xl transition-all duration-200 cursor-pointer flex items-center gap-1.5 relative focus:outline-none"
           >
-            <LuStar className="h-3.5 w-3.5" />
-            <span>Top Rated</span>
+            {sortBy === "rating" && (
+              <motion.div
+                layoutId="activePill"
+                className="absolute inset-0 bg-white dark:bg-violet-950 rounded-xl border border-violet-500/20 shadow-md shadow-violet-500/5 z-0"
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+              />
+            )}
+            <span className={`relative z-10 flex items-center gap-1.5 transition-colors duration-200 ${
+              sortBy === "rating"
+                ? "text-violet-600 dark:text-violet-300 font-extrabold"
+                : "text-violet-800/80 dark:text-violet-200/80 hover:text-violet-600 dark:hover:text-violet-300"
+            }`}>
+              <LuStar className="h-3.5 w-3.5" />
+              <span>Top Rated</span>
+            </span>
           </button>
           
           <button
             onClick={() => setSortBy("bookings")}
-            className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-              sortBy === "bookings"
-                ? "bg-white dark:bg-violet-950 text-violet-650 dark:text-violet-300 border border-violet-500/20 shadow-md shadow-violet-500/5"
-                : "text-violet-800/80 dark:text-violet-200/80 hover:text-violet-600 dark:hover:text-violet-300 border border-transparent"
-            }`}
+            className="px-4 py-2 text-xs font-black rounded-xl transition-all duration-200 cursor-pointer flex items-center gap-1.5 relative focus:outline-none"
           >
-            <LuFlame className="h-3.5 w-3.5" />
-            <span>Most Booked</span>
+            {sortBy === "bookings" && (
+              <motion.div
+                layoutId="activePill"
+                className="absolute inset-0 bg-white dark:bg-violet-950 rounded-xl border border-violet-500/20 shadow-md shadow-violet-500/5 z-0"
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+              />
+            )}
+            <span className={`relative z-10 flex items-center gap-1.5 transition-colors duration-200 ${
+              sortBy === "bookings"
+                ? "text-violet-600 dark:text-violet-300 font-extrabold"
+                : "text-violet-800/80 dark:text-violet-200/80 hover:text-violet-600 dark:hover:text-violet-300"
+            }`}>
+              <LuFlame className="h-3.5 w-3.5" />
+              <span>Most Booked</span>
+            </span>
           </button>
 
           <button
             onClick={() => setSortBy("season")}
-            className={`px-4 py-2 text-xs font-black rounded-xl transition-all duration-200 cursor-pointer flex items-center gap-1.5 ${
-              sortBy === "season"
-                ? "bg-white dark:bg-violet-950 text-violet-650 dark:text-violet-300 border border-violet-500/20 shadow-md shadow-violet-500/5"
-                : "text-violet-800/80 dark:text-violet-200/80 hover:text-violet-600 dark:hover:text-violet-300 border border-transparent"
-            }`}
+            className="px-4 py-2 text-xs font-black rounded-xl transition-all duration-200 cursor-pointer flex items-center gap-1.5 relative focus:outline-none"
           >
-            <LuCalendar className="h-3.5 w-3.5" />
-            <span>Best Season</span>
+            {sortBy === "season" && (
+              <motion.div
+                layoutId="activePill"
+                className="absolute inset-0 bg-white dark:bg-violet-950 rounded-xl border border-violet-500/20 shadow-md shadow-violet-500/5 z-0"
+                transition={{ type: "spring", stiffness: 380, damping: 30 }}
+              />
+            )}
+            <span className={`relative z-10 flex items-center gap-1.5 transition-colors duration-200 ${
+              sortBy === "season"
+                ? "text-violet-600 dark:text-violet-300 font-extrabold"
+                : "text-violet-800/80 dark:text-violet-200/80 hover:text-violet-600 dark:hover:text-violet-300"
+            }`}>
+              <LuCalendar className="h-3.5 w-3.5" />
+              <span>Best Season</span>
+            </span>
           </button>
         </div>
 
-        {/* Cards Grid with Staggered Framer Motion */}
+        {/* Cards Grid with Staggered Framer Motion and Layout shifting */}
         <motion.div 
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
           initial="hidden"
@@ -156,6 +184,7 @@ export default function PopularDestinations() {
           {sortedDestinations.map((dest) => (
             <motion.div
               key={dest.id}
+              layout
               variants={{
                 hidden: { y: 24, opacity: 0 },
                 visible: {
@@ -163,6 +192,9 @@ export default function PopularDestinations() {
                   opacity: 1,
                   transition: { type: "spring", stiffness: 100, damping: 15 }
                 }
+              }}
+              transition={{
+                layout: { type: "spring", stiffness: 300, damping: 30 }
               }}
               className="flex"
             >
@@ -180,18 +212,18 @@ export default function PopularDestinations() {
                   />
                   
                   {/* Floating Category Badge */}
-                  <span className="absolute top-3 left-3 bg-white/95 dark:bg-[#110326]/90 backdrop-blur-md text-[10px] font-bold text-violet-600 dark:text-violet-400 px-2.5 py-0.5 rounded-full border border-violet-200/20">
+                  <span className="absolute z-10 top-3 left-3 bg-white/95 dark:bg-[#110326]/90 backdrop-blur-md text-[10px] font-bold text-violet-600 dark:text-violet-400 px-2.5 py-0.5 rounded-full border border-violet-200/20">
                     {dest.category}
                   </span>
 
                   {/* Floating Bookings Badge */}
-                  <div className="absolute bottom-3 left-3 flex items-center gap-1 bg-[#110326]/80 dark:bg-white/95 backdrop-blur-md text-[10px] font-extrabold text-white dark:text-violet-955 px-2 py-0.5 rounded-full border border-violet-200/10">
+                  <div className="absolute z-10 bottom-3 left-3 flex items-center gap-1 bg-white/95 dark:bg-[#110326]/90 backdrop-blur-md text-[10px] font-extrabold text-violet-600 dark:text-violet-300 px-2.5 py-0.5 rounded-full border border-violet-200/20">
                     <LuFlame className="h-3 w-3 text-amber-500 fill-amber-500" />
                     <span>{dest.bookings.toLocaleString()} booked</span>
                   </div>
 
                   {/* Floating Rating Badge */}
-                  <div className="absolute top-3 right-3 flex items-center gap-1 bg-white/95 dark:bg-[#110326]/90 backdrop-blur-md text-xs font-black text-amber-500 px-2 py-0.5 rounded-full border border-violet-200/20">
+                  <div className="absolute z-10 top-3 right-3 flex items-center gap-1 bg-white/95 dark:bg-[#110326]/90 backdrop-blur-md text-xs font-black text-amber-500 px-2 py-0.5 rounded-full border border-violet-200/20">
                     <LuStar className="h-3 w-3 fill-amber-500" />
                     <span>{dest.rating}</span>
                   </div>

@@ -56,19 +56,15 @@ export default function Navbar() {
   const navItems = isLoggedIn ? authLinks : guestLinks;
 
   const linkClass = (path) => `
-    px-3 py-2 text-xs font-bold rounded-lg transition-all duration-200 flex items-center gap-2 border
-    ${pathname === path
-      ? "bg-white dark:bg-violet-950 text-violet-600 dark:text-violet-300 border-violet-500/20 shadow-md shadow-violet-500/5"
-      : "border-transparent text-violet-800/80 dark:text-violet-200/80 hover:text-violet-600 dark:hover:text-violet-300"
-    }
+    px-3 py-2 text-xs font-bold rounded-lg transition-all duration-200 flex items-center gap-2 border border-transparent relative focus:outline-none
   `;
 
   // Specific class for header-outside hot links on tablets
   const tabletHotLinkClass = (path) => `
     px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all duration-150 flex items-center gap-1.5 border border-transparent
     ${pathname === path
-      ? "bg-violet-100/60 dark:bg-violet-900/40 text-violet-600 dark:text-violet-300 border-violet-500/10"
-      : "text-violet-800/80 dark:text-violet-200/80 hover:bg-violet-100/30 dark:hover:bg-violet-900/20 hover:text-violet-600 dark:hover:text-violet-300"
+      ? "bg-violet-100/60 dark:bg-violet-900/40 text-violet-650 dark:text-violet-300 border-violet-500/10"
+      : "text-violet-800/80 dark:text-violet-200/80 hover:bg-violet-100/30 dark:hover:bg-violet-900/20 hover:text-violet-650 dark:hover:text-violet-300"
     }
   `;
 
@@ -109,16 +105,32 @@ export default function Navbar() {
         {/* Combined Desktop-Only Wrapper - Visible from LG up */}
         <div className="hidden lg:flex items-center bg-violet-50 dark:bg-violet-900/30 p-1 rounded-xl gap-3 border border-violet-200/20 dark:border-violet-900/10">
           <div className="flex items-center gap-1">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                href={item.path}
-                className={linkClass(item.path)}
-              >
-                {item.icon}
-                <span>{item.label}</span>
-              </Link>
-            ))}
+            {navItems.map((item) => {
+              const isActive = pathname === item.path;
+              return (
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  className={`px-3 py-2 text-xs font-bold rounded-lg transition-all duration-200 flex items-center gap-2 border border-transparent relative focus:outline-none`}
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="activeNavIndicator"
+                      className="absolute inset-0 bg-white dark:bg-[#110326] rounded-lg border border-violet-500/15 shadow-sm shadow-violet-500/5 z-0"
+                      transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    />
+                  )}
+                  <span className={`relative z-10 flex items-center gap-2 transition-colors duration-200 ${
+                    isActive
+                      ? "text-violet-650 dark:text-violet-300"
+                      : "text-violet-850/80 dark:text-violet-200/80 hover:text-violet-600 dark:hover:text-violet-300"
+                  }`}>
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </span>
+                </Link>
+              );
+            })}
           </div>
 
           <div className="w-px h-6 bg-violet-200 dark:bg-violet-800" />
@@ -198,19 +210,35 @@ export default function Navbar() {
         <div className="flex items-center gap-2 lg:hidden">
           
           {/* Tablet Hot Links Container - Only visible on Tablet width (md:flex lg:hidden) */}
-          <div className="hidden md:flex items-center gap-1.5 mr-2">
+          <div className="hidden md:flex items-center gap-1 bg-violet-100/40 dark:bg-violet-900/20 p-1 rounded-xl mr-2 border border-violet-200/10">
             {navItems
               .filter((item) => item.priority === "high")
-              .map((item) => (
-                <Link
-                  key={item.path}
-                  href={item.path}
-                  className={tabletHotLinkClass(item.path)}
-                >
-                  {item.icon}
-                  <span className="hidden sm:inline">{item.label}</span>
-                </Link>
-              ))}
+              .map((item) => {
+                const isActive = pathname === item.path;
+                return (
+                  <Link
+                    key={item.path}
+                    href={item.path}
+                    className="px-2.5 py-1.5 text-xs font-bold rounded-lg transition-all duration-150 flex items-center gap-1.5 border border-transparent relative focus:outline-none"
+                  >
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeTabletHotNav"
+                        className="absolute inset-0 bg-white dark:bg-[#110326] rounded-lg border border-violet-500/15 shadow-sm shadow-violet-500/5 z-0"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                      />
+                    )}
+                    <span className={`relative z-10 flex items-center gap-1.5 transition-colors duration-150 ${
+                      isActive
+                        ? "text-violet-600 dark:text-violet-300 font-extrabold"
+                        : "text-violet-850/80 dark:text-violet-200/80 hover:text-violet-650 dark:hover:text-violet-300"
+                    }`}>
+                      {item.icon}
+                      <span className="hidden sm:inline">{item.label}</span>
+                    </span>
+                  </Link>
+                );
+              })}
           </div>
 
           {/* Theme Toggle Button */}
