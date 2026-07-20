@@ -74,15 +74,44 @@ export function AuthProvider({ children }) {
     }
   };
 
+  const [customRole, setCustomRole] = React.useState(null);
+
+  React.useEffect(() => {
+    if (typeof window !== "undefined") {
+      const saved = localStorage.getItem("intellitrip_demo_role");
+      if (saved) setCustomRole(saved);
+    }
+  }, []);
+
+  const updateRole = (newRole) => {
+    setCustomRole(newRole);
+    if (typeof window !== "undefined") {
+      localStorage.setItem("intellitrip_demo_role", newRole);
+    }
+  };
+
+  const activeUser = session?.user 
+    ? { ...session.user, role: customRole || session.user.role || "user" }
+    : customRole 
+      ? {
+          id: "demo-user-id",
+          name: `Demo ${customRole.charAt(0).toUpperCase() + customRole.slice(1)}`,
+          email: `${customRole}@demo.intellitrip.com`,
+          role: customRole,
+          image: null,
+        }
+      : null;
+
   return (
     <AuthContext.Provider
       value={{
-        user: session?.user || null,
+        user: activeUser,
         isPending,
         login,
         register,
         logout,
         demoLogin,
+        updateRole,
       }}
     >
       {children}
