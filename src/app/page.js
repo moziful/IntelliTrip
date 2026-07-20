@@ -4,6 +4,7 @@ import WhyIntelliTrip from "@/components/Features/WhyIntelliTrip";
 import AIFeatures from "@/components/Features/AIFeatures";
 import TravelStats from "@/components/Features/TravelStats";
 import Testimonials from "@/components/Feedback/Testimonials";
+import FAQ from "@/components/Features/FAQ";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <AIFeatures />
       <TravelStats />
       <Testimonials />
+      <FAQ />
     </div>
   );
 }
