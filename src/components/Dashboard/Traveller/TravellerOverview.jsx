@@ -129,7 +129,7 @@ export default function TravellerOverview({ user, destinations = [], trips = [],
                 key={dest._id}
                 className="flex items-center gap-3 p-3 rounded-xl bg-violet-50/50 dark:bg-violet-950/20 border border-violet-100/50 dark:border-violet-900/20"
               >
-                <div className="h-9 w-9 rounded-xl bg-gradient-to-tr from-violet-500 to-indigo-500 flex items-center justify-center shrink-0">
+                <div className="h-9 w-9 rounded-xl bg-violet-500 flex items-center justify-center shrink-0">
                   <LuSparkles className="h-4 w-4 text-white" />
                 </div>
                 <div className="flex-1 min-w-0">
@@ -154,7 +154,7 @@ export default function TravellerOverview({ user, destinations = [], trips = [],
                   initial={{ height: 0 }}
                   animate={{ height: `${heights[i]}%` }}
                   transition={{ delay: i * 0.08, duration: 0.5, ease: "easeOut" }}
-                  className="w-full rounded-lg bg-gradient-to-t from-violet-600 to-violet-400 dark:from-violet-500 dark:to-violet-300 opacity-80"
+                  className="w-full rounded-lg bg-violet-600 dark:bg-violet-500 opacity-80"
                 />
                 <span className="text-[8px] font-bold text-violet-600/60 dark:text-violet-400/60 truncate w-full text-center">{cat}</span>
               </div>

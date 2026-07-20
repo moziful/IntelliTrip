@@ -19,6 +19,7 @@ import {
   LuCheck,
   LuArrowUp,
   LuArrowDown,
+  LuChevronDown,
 } from "react-icons/lu";
 
 const colorMap = {
@@ -45,6 +46,7 @@ const item = {
 
 export default function AdminOverview({ user, destinations = [], trips = [], favorites = [], reviews = [], users = [], onMutate }) {
   const [modal, setModal] = useState({ open: false, title: "", message: "", variant: "danger", onConfirm: () => {} });
+  const [roleChanging, setRoleChanging] = useState(null); // userId being changed
 
   const openModal = (title, message, variant, onConfirm) => {
     setModal({ open: true, title, message, variant, onConfirm });
@@ -72,14 +74,16 @@ export default function AdminOverview({ user, destinations = [], trips = [], fav
     );
   };
 
-  const handlePromoteUser = (targetUser) => {
-    const nextRole = targetUser.role === "user" ? "organizer" : targetUser.role === "organizer" ? "admin" : "user";
+  const handleRoleChange = (targetUser, newRole) => {
+    if (newRole === (targetUser.role || "user")) return;
     openModal(
       "Change User Role",
-      `Promote ${targetUser.name} to "${nextRole}"?`,
+      `Switch ${targetUser.name} from "${targetUser.role || "user"}" to "${newRole}"?`,
       "warning",
-      () => {
-        if (onMutate) onMutate("update-user-role", "user", { role: nextRole }, targetUser.id);
+      async () => {
+        setRoleChanging(targetUser.id || targetUser._id?.toString());
+        if (onMutate) await onMutate("update-user-role", "user", { role: newRole }, targetUser.id || targetUser._id?.toString());
+        setRoleChanging(null);
         closeModal();
       }
     );
@@ -183,6 +187,7 @@ export default function AdminOverview({ user, destinations = [], trips = [], fav
       <motion.div variants={item} className="bg-white dark:bg-[#110326]/40 border border-violet-100 dark:border-violet-900/30 rounded-xl p-5">
         <h2 className="text-xs font-black text-violet-955 dark:text-white uppercase tracking-wider mb-4 flex items-center gap-2">
           <LuUsers className="h-4 w-4 text-violet-500" /> Manage Users
+          <span className="ml-auto text-[10px] font-bold text-violet-500/60 normal-case">{users.length} total</span>
         </h2>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px]">
@@ -194,17 +199,40 @@ export default function AdminOverview({ user, destinations = [], trips = [], fav
               </tr>
             </thead>
             <tbody>
-              {users.slice(0, 3).map((u) => (
-                <tr key={u._id} className="border-b border-violet-100/50 dark:border-violet-900/20 last:border-0">
+              {users.map((u) => (
+                <tr key={u._id} className="border-b border-violet-100/50 dark:border-violet-900/20 last:border-0 hover:bg-violet-50/30 dark:hover:bg-violet-950/10 transition-colors">
                   <td className="py-3 px-2">
                     <div>
                       <p className="text-xs font-bold text-violet-955 dark:text-white">{u.name}</p>
                       <p className="text-[10px] text-violet-600/50 dark:text-violet-400/50">{u.email}</p>
                     </div>
                   </td>
+
+                  {/* ── Inline Role Switcher ── */}
                   <td className="py-3 px-2">
-                    <span className={`text-[9px] font-black px-2 py-1 rounded-full border capitalize ${roleBadge[u.role || "user"]}`}>{u.role || "user"}</span>
+                    <div className="relative inline-flex items-center">
+                      <select
+                        value={u.role || "user"}
+                        disabled={roleChanging === (u.id || u._id?.toString())}
+                        onChange={(e) => handleRoleChange(u, e.target.value)}
+                        className={`appearance-none text-[10px] font-black pl-2.5 pr-7 py-1 rounded-full border cursor-pointer focus:outline-none transition-all ${
+                          (u.role || "user") === "admin"
+                            ? "bg-rose-500/10 text-rose-600 border-rose-500/20 dark:text-rose-400"
+                            : (u.role || "user") === "organizer"
+                            ? "bg-amber-500/10 text-amber-600 border-amber-500/20 dark:text-amber-400"
+                            : "bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:text-emerald-400"
+                        } ${roleChanging === (u.id || u._id?.toString()) ? "opacity-50 pointer-events-none" : "hover:opacity-80"}`}
+                      >
+                        <option value="user">Traveller</option>
+                        <option value="admin">Admin</option>
+                      </select>
+                      <LuChevronDown className="pointer-events-none absolute right-2 h-3 w-3 opacity-60" />
+                      {roleChanging === (u.id || u._id?.toString()) && (
+                        <span className="ml-2 h-3 w-3 rounded-full border border-violet-500 border-t-transparent animate-spin inline-block" />
+                      )}
+                    </div>
                   </td>
+
                   <td className="py-3 px-2">
                     <span className={`text-[9px] font-black px-2 py-1 rounded-full border ${u.status === "banned" ? "bg-rose-500/10 text-rose-500 border-rose-500/20" : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"}`}>
                       {u.status || "active"}
@@ -212,13 +240,6 @@ export default function AdminOverview({ user, destinations = [], trips = [], fav
                   </td>
                   <td className="py-3 px-2">
                     <div className="flex items-center gap-1.5">
-                      <button
-                        onClick={() => handlePromoteUser(u)}
-                        title="Change Role"
-                        className="h-7 w-7 rounded-lg bg-violet-500/10 hover:bg-violet-500/20 flex items-center justify-center text-violet-500 transition-colors cursor-pointer"
-                      >
-                        <LuArrowUp className="h-3.5 w-3.5" />
-                      </button>
                       <button
                         onClick={() => handleBanUser(u)}
                         title={u.status === "banned" ? "Unban" : "Ban"}

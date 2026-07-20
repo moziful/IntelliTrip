@@ -11,24 +11,21 @@ const FEATURES = [
     title: "Agentic Memory & Context",
     description: "Our AI assistant retains context from your prior travel plans, saving your preferred cuisines, activity levels, and hotel budgets for all future itineraries.",
     icon: <LuBrain className="h-6 w-6" />,
-    color: "from-purple-500 to-indigo-500",
-    glow: "rgba(167, 139, 250, 0.15)"
+    color: "bg-purple-500"
   },
   {
     id: 2,
     title: "Multi-Step Smart Reasoning",
     description: "Instead of spitting out basic lists, the planner reasons through logistics, transit routes, and destination schedules to compile cohesive day-to-day schedules.",
     icon: <LuSparkles className="h-6 w-6" />,
-    color: "from-pink-500 to-rose-500",
-    glow: "rgba(244, 63, 94, 0.15)"
+    color: "bg-rose-500"
   },
   {
     id: 3,
     title: "Dynamic Budget Optimization",
     description: "Set your budget cap and witness our engine instantly auto-allocate costs between accommodation, dining, and activities to fit your spending threshold.",
     icon: <LuCoins className="h-6 w-6" />,
-    color: "from-amber-500 to-orange-500",
-    glow: "rgba(251, 191, 36, 0.15)"
+    color: "bg-amber-500"
   }
 ];
 
@@ -62,16 +59,8 @@ export default function WhyIntelliTrip() {
               key={feat.id}
               className="relative p-8 rounded-2xl bg-white dark:bg-[#110326]/40 border border-violet-100/80 dark:border-violet-800/40 shadow-[0_8px_30px_rgba(139,92,246,0.03)] dark:shadow-none hover:shadow-[0_20px_45px_rgba(139,92,246,0.08)] hover:-translate-y-1.5 transition-all duration-300 group overflow-hidden"
             >
-              {/* Radial Hover Glow Background */}
-              <div 
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{
-                  background: `radial-gradient(circle at 10% 10%, ${feat.glow} 0%, transparent 60%)`
-                }}
-              />
-
               {/* Glowing Icon Frame */}
-              <div className={`inline-flex items-center justify-center p-3.5 rounded-2xl bg-gradient-to-br ${feat.color} text-white shadow-lg shadow-violet-500/10 mb-6 group-hover:scale-110 transition-transform duration-300`}>
+              <div className={`inline-flex items-center justify-center p-3.5 rounded-2xl ${feat.color} text-white shadow-lg shadow-violet-500/10 mb-6 group-hover:scale-110 transition-transform duration-300`}>
                 {feat.icon}
               </div>
 

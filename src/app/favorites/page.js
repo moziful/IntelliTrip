@@ -102,7 +102,7 @@ export default function FavoritesPage() {
             </p>
             <Link
               href="/explore"
-              className="inline-flex text-xs font-black text-white bg-gradient-to-r from-violet-650 to-indigo-500 px-4 py-2.5 rounded-xl shadow-md cursor-pointer hover:shadow-lg transition-all"
+              className="inline-flex text-xs font-black text-white bg-violet-600 px-4 py-2.5 rounded-xl shadow-md cursor-pointer hover:shadow-lg transition-all"
             >
               Start Exploring
             </Link>

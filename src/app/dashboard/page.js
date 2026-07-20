@@ -129,7 +129,7 @@ export default function DashboardPage() {
                   });
                   closeModal();
                 });
-              }} className="text-xs font-black text-white bg-gradient-to-r from-violet-650 to-indigo-500 px-3 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
+              }} className="text-xs font-black text-white bg-violet-600 hover:bg-violet-500 px-3 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
                 <LuPlus className="h-4 w-4" /> Add Trip
               </button>
             </div>
@@ -233,7 +233,7 @@ export default function DashboardPage() {
                   });
                   closeModal();
                 });
-              }} className="text-xs font-black text-white bg-gradient-to-r from-violet-650 to-indigo-500 px-3 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
+              }} className="text-xs font-black text-white bg-violet-600 hover:bg-violet-500 px-3 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
                 <LuPlus className="h-4 w-4" /> Add Destination
               </button>
             </div>
@@ -380,7 +380,7 @@ export default function DashboardPage() {
                   });
                   closeModal();
                 });
-              }} className="text-xs font-black text-white bg-gradient-to-r from-violet-650 to-indigo-500 px-3 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
+              }} className="text-xs font-black text-white bg-violet-600 hover:bg-violet-500 px-3 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
                 <LuUserPlus className="h-4 w-4" /> Add User
               </button>
             </div>
@@ -389,42 +389,61 @@ export default function DashboardPage() {
                 <table className="w-full min-w-[600px]">
                   <thead>
                     <tr className="border-b border-violet-100 dark:border-violet-900/30 bg-violet-50/20">
-                      {["Name", "Role", "Email Verified", "Control"].map((h) => (
+                      {["Name", "Role", "Email Verified", "Actions"].map((h) => (
                         <th key={h} className="text-left text-[10px] font-black text-violet-500/60 dark:text-violet-400/60 uppercase tracking-wider py-3 px-4">{h}</th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
                     {dbData.users.map((u) => (
-                      <tr key={u._id} className="border-b border-violet-100/50 dark:border-violet-900/20 last:border-0">
+                      <tr key={u._id} className="border-b border-violet-100/50 dark:border-violet-900/20 last:border-0 hover:bg-violet-50/20 dark:hover:bg-violet-950/10 transition-colors">
                         <td className="py-3 px-4">
                           <div>
                             <p className="text-xs font-bold text-violet-955 dark:text-white">{u.name}</p>
                             <p className="text-[10px] text-violet-600/50">{u.email}</p>
                           </div>
                         </td>
+
+                        {/* ── Inline Role Switcher ── */}
                         <td className="py-3 px-4">
-                          <span className={`text-[9px] font-black px-2 py-0.5 rounded-full border capitalize ${
-                            u.role === "admin" ? "bg-rose-500/10 text-rose-500 border-rose-500/20" : u.role === "organizer" ? "bg-amber-500/10 text-amber-500 border-amber-500/20" : "bg-emerald-500/10 text-emerald-500 border-emerald-500/20"
-                          }`}>{u.role || "user"}</span>
+                          <div className="relative inline-flex items-center">
+                            <select
+                              defaultValue={u.role || "user"}
+                              onChange={(e) => {
+                                const newRole = e.target.value;
+                                if (newRole === (u.role || "user")) return;
+                                triggerModal(
+                                  "Change Role",
+                                  `Switch ${u.name} to "${newRole === "user" ? "Traveller" : "Admin"}"?`,
+                                  "warning",
+                                  () => {
+                                    executeMutation("update-user-role", "user", { role: newRole }, u.id);
+                                    closeModal();
+                                  }
+                                );
+                              }}
+                              className={`appearance-none text-[10px] font-black pl-2.5 pr-7 py-1 rounded-full border cursor-pointer focus:outline-none transition-all ${
+                                (u.role || "user") === "admin"
+                                  ? "bg-rose-500/10 text-rose-600 border-rose-500/20 dark:text-rose-400"
+                                  : "bg-emerald-500/10 text-emerald-600 border-emerald-500/20 dark:text-emerald-400"
+                              } hover:opacity-80`}
+                            >
+                              <option value="user">Traveller</option>
+                              <option value="admin">Admin</option>
+                            </select>
+                            <LuShield className="pointer-events-none absolute right-1.5 h-3 w-3 opacity-50" />
+                          </div>
                         </td>
-                        <td className="py-3 px-4 text-xs text-violet-600/60 dark:text-violet-400/60">{u.emailVerified ? "true" : "false"}</td>
+
+                        <td className="py-3 px-4 text-xs text-violet-600/60 dark:text-violet-400/60">{u.emailVerified ? "✓ Verified" : "Unverified"}</td>
                         <td className="py-3 px-4">
                           <div className="flex items-center gap-1.5">
-                            <button onClick={() => {
-                              triggerModal("Change Role", `Promote ${u.name} role authority status?`, "warning", () => {
-                                executeMutation("update-user-role", "user", { role: u.role === "user" ? "organizer" : "admin" }, u.id);
-                                closeModal();
-                              });
-                            }} className="h-6 w-6 rounded hover:bg-violet-100 flex items-center justify-center text-violet-650 cursor-pointer">
-                              <LuShield className="h-3.5 w-3.5" />
-                            </button>
                             <button onClick={() => {
                               triggerModal("Purge Record", `Delete user credentials completely: ${u.name}?`, "danger", () => {
                                 executeMutation("delete", "user", {}, u._id);
                                 closeModal();
                               });
-                            }} className="h-6 w-6 rounded hover:bg-rose-100 flex items-center justify-center text-rose-500 cursor-pointer">
+                            }} className="h-6 w-6 rounded hover:bg-rose-100 dark:hover:bg-rose-900/20 flex items-center justify-center text-rose-500 cursor-pointer transition-colors">
                               <LuTrash2 className="h-3.5 w-3.5" />
                             </button>
                           </div>
@@ -437,6 +456,7 @@ export default function DashboardPage() {
             </div>
           </div>
         );
+
       case "destinations":
         return (
           <div className="flex flex-col gap-4">
@@ -454,7 +474,7 @@ export default function DashboardPage() {
                   });
                   closeModal();
                 });
-              }} className="text-xs font-black text-white bg-gradient-to-r from-violet-650 to-indigo-500 px-3 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
+              }} className="text-xs font-black text-white bg-violet-600 hover:bg-violet-500 px-3 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
                 <LuPlus className="h-4 w-4" /> Add Destination
               </button>
             </div>
@@ -662,7 +682,7 @@ export default function DashboardPage() {
                   });
                   closeModal();
                 });
-              }} className="text-xs font-black text-white bg-gradient-to-r from-violet-650 to-indigo-500 px-3 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
+              }} className="text-xs font-black text-white bg-violet-600 hover:bg-violet-500 px-3 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
                 <LuPlus className="h-4 w-4" /> Add Destination
               </button>
             </div>

@@ -307,7 +307,7 @@ export default function DestinationDetailsPage() {
             <div className="flex gap-3">
               <button
                 onClick={handleBookTrip}
-                className="flex-1 py-3 text-xs font-black text-white bg-gradient-to-r from-violet-650 to-indigo-500 hover:from-violet-600 hover:to-indigo-600 rounded-xl shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all"
+                className="flex-1 py-3 text-xs font-black text-white bg-violet-600 hover:bg-violet-500 rounded-xl shadow-md flex items-center justify-center gap-1.5 cursor-pointer transition-all"
               >
                 <LuLuggage className="h-4.5 w-4.5" /> Book Destination
               </button>
@@ -362,7 +362,7 @@ export default function DestinationDetailsPage() {
               <button
                 type="submit"
                 disabled={submittingReview || !newComment.trim()}
-                className="py-3 text-xs font-black text-white bg-gradient-to-r from-violet-650 to-indigo-500 hover:from-violet-600 hover:to-indigo-600 rounded-xl shadow-md disabled:opacity-60 transition-all cursor-pointer"
+                className="py-3 text-xs font-black text-white bg-violet-600 hover:bg-violet-500 rounded-xl shadow-md disabled:opacity-60 transition-all cursor-pointer"
               >
                 {submittingReview ? "Submitting..." : "Submit Review"}
               </button>

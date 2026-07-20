@@ -64,7 +64,7 @@ export default function FAQ() {
             
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-violet-955 dark:text-white leading-tight">
               Got Questions? <br className="hidden lg:inline" />
-              <span className="bg-gradient-to-r from-violet-650 to-indigo-500 bg-clip-text text-transparent dark:from-violet-400 dark:to-indigo-300">
+              <span className="text-violet-600 dark:text-violet-400">
                 We Have Answers
               </span>
             </h2>

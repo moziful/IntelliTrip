@@ -18,7 +18,7 @@ const STATS_CARDS = [
     label: "Trips Planned",
     description: "Personalized itineraries auto-generated and customized across the globe.",
     icon: <LuTrendingUp className="h-6 w-6" />,
-    color: "from-violet-500 to-indigo-500",
+    color: "bg-violet-600",
     visual: (
       <div className="flex flex-col gap-2 mt-4 w-full">
         <div className="flex items-center justify-between text-[10px] font-bold text-violet-400">
@@ -26,14 +26,14 @@ const STATS_CARDS = [
           <span>45%</span>
         </div>
         <div className="w-full h-1.5 rounded-full bg-violet-100 dark:bg-violet-950 overflow-hidden">
-          <div className="h-full bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full" style={{ width: "45%" }} />
+          <div className="h-full bg-violet-600 rounded-full" style={{ width: "45%" }} />
         </div>
         <div className="flex items-center justify-between text-[10px] font-bold text-violet-400">
           <span>Relaxation</span>
           <span>35%</span>
         </div>
         <div className="w-full h-1.5 rounded-full bg-violet-100 dark:bg-violet-950 overflow-hidden">
-          <div className="h-full bg-gradient-to-r from-violet-500 to-indigo-500 rounded-full" style={{ width: "35%" }} />
+          <div className="h-full bg-violet-600 rounded-full" style={{ width: "35%" }} />
         </div>
       </div>
     )
@@ -44,7 +44,7 @@ const STATS_CARDS = [
     label: "Recommendation Accuracy",
     description: "Our agentic learning loop adapts perfectly to match your personal budget & tastes.",
     icon: <LuCircleCheck className="h-6 w-6" />,
-    color: "from-pink-500 to-rose-500",
+    color: "bg-rose-500",
     visual: (
       <div className="flex items-center gap-3 mt-4">
         <div className="relative h-12 w-12 rounded-full border-4 border-rose-500/20 flex items-center justify-center">
@@ -66,11 +66,11 @@ const STATS_CARDS = [
     label: "Global Hotspots",
     description: "Supported countries and tourist capitals with real-time dining & transit logs.",
     icon: <LuGlobe className="h-6 w-6" />,
-    color: "from-blue-500 to-cyan-500",
+    color: "bg-blue-500",
     visual: (
       <div className="flex flex-wrap gap-1.5 mt-4">
         {["Japan", "Bali", "Italy", "Iceland", "France", "Spain"].map((country, idx) => (
-          <span key={idx} className="text-[9px] font-extrabold px-2 py-0.5 bg-violet-50 dark:bg-violet-950/40 border border-violet-200/30 dark:border-violet-800/20 text-violet-650 dark:text-violet-350 rounded-lg">
+          <span key={idx} className="text-[9px] font-extrabold px-2 py-0.5 bg-violet-50 dark:bg-violet-955/40 border border-violet-200/30 dark:border-violet-800/20 text-violet-650 dark:text-violet-350 rounded-lg">
             {country}
           </span>
         ))}
@@ -83,7 +83,7 @@ const STATS_CARDS = [
     label: "Uptime Availability",
     description: "Real-time AI Travel Buddy responds instantly to itinerary changes or questions.",
     icon: <LuClock className="h-6 w-6" />,
-    color: "from-amber-500 to-orange-500",
+    color: "bg-amber-500",
     visual: (
       <div className="flex flex-col gap-1.5 mt-4">
         <div className="flex items-center justify-between text-[8px] font-bold text-violet-400">
@@ -135,7 +135,7 @@ export default function TravelStats() {
             >
               <div>
                 {/* Glowing Icon Frame */}
-                <div className={`inline-flex items-center justify-center p-3 rounded-2xl bg-gradient-to-br ${card.color} text-white shadow-lg shadow-violet-500/10 mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                <div className={`inline-flex items-center justify-center p-3 rounded-2xl ${card.color} text-white shadow-lg shadow-violet-500/10 mb-6 group-hover:scale-110 transition-transform duration-300`}>
                   {card.icon}
                 </div>
 

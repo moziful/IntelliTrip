@@ -133,7 +133,7 @@ export default function ItineraryPlanner({ user, destinations, executeMutation }
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 text-xs font-black text-white bg-gradient-to-r from-violet-650 to-indigo-500 hover:from-violet-600 hover:to-indigo-600 rounded-xl shadow-md disabled:opacity-60 transition-all cursor-pointer mt-2"
+            className="w-full py-3 text-xs font-black text-white bg-violet-600 hover:bg-violet-500 rounded-xl shadow-md disabled:opacity-60 transition-all cursor-pointer mt-2"
           >
             {loading ? "Generating plan..." : "Generate Itinerary"}
           </button>

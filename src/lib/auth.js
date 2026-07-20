@@ -1,9 +1,15 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import clientPromise from "./db";
+import { MongoClient } from "mongodb";
+
+const uri = process.env.MONGODB_URI;
+if (!uri) throw new Error("Please add your MONGODB_URI to .env");
+
+const client = new MongoClient(uri);
+const db = client.db("IntelliTrip");
 
 export const auth = betterAuth({
-  database: mongodbAdapter(clientPromise),
+  database: mongodbAdapter(db, { client }),
   emailAndPassword: {
     enabled: true,
   },

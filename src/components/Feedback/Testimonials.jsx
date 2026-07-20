@@ -66,13 +66,6 @@ export default function Testimonials() {
               className="relative p-8 rounded-2xl bg-white/80 dark:bg-[#110326]/40 border border-violet-100/80 dark:border-violet-850 shadow-[0_8px_30px_rgba(139,92,246,0.03)] dark:shadow-none hover:shadow-[0_20px_45px_rgba(139,92,246,0.08)] hover:-translate-y-1.5 backdrop-blur-md transition-all duration-300 flex flex-col group overflow-hidden"
             >
               
-              {/* Radial Hover Glow Background */}
-              <div 
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
-                style={{
-                  background: `radial-gradient(circle at 10% 10%, rgba(139, 92, 246, 0.08) 0%, transparent 60%)`
-                }}
-              />
 
               {/* Quote Mark Icon */}
               <div className="absolute top-6 right-6 text-violet-100 dark:text-violet-900/35 group-hover:text-violet-200 dark:group-hover:text-violet-800/50 transition-colors duration-300">
@@ -93,7 +86,7 @@ export default function Testimonials() {
 
               {/* User Meta Row */}
               <div className="flex items-center gap-3.5 border-t border-violet-100 dark:border-violet-900/35 pt-5 mt-auto">
-                <div className="h-10 w-10 rounded-2xl bg-gradient-to-tr from-violet-650 to-indigo-500 text-white font-extrabold flex items-center justify-center text-sm shadow-md shadow-violet-500/10">
+                <div className="h-10 w-10 rounded-2xl bg-violet-600 text-white font-extrabold flex items-center justify-center text-sm shadow-md shadow-violet-500/10">
                   {review.avatar}
                 </div>
                 <div className="flex flex-col gap-0.5 min-w-0">

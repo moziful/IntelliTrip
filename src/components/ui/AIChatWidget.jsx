@@ -101,7 +101,7 @@ export default function AIChatWidget() {
             className="w-[320px] sm:w-[360px] h-[460px] rounded-2xl border border-violet-100/90 dark:border-violet-900/50 bg-white/95 dark:bg-[#110326]/95 backdrop-blur-xl shadow-2xl overflow-hidden flex flex-col mb-4"
           >
             {/* Header */}
-            <div className="p-4 bg-gradient-to-r from-violet-650 to-indigo-500 text-white flex items-center justify-between">
+            <div className="p-4 bg-violet-600 text-white flex items-center justify-between">
               <div className="flex items-center gap-2.5">
                 <div className="h-8 w-8 rounded-xl bg-white/10 flex items-center justify-center relative">
                   <LuSparkles className="h-4.5 w-4.5 text-white animate-sparkle" />
@@ -200,7 +200,7 @@ export default function AIChatWidget() {
       {!isOpen && (
         <button
           onClick={() => setIsOpen(true)}
-          className="h-14 w-14 rounded-full bg-gradient-to-tr from-violet-650 to-indigo-500 hover:scale-105 shadow-lg shadow-violet-500/20 flex items-center justify-center text-white cursor-pointer relative group focus:outline-none"
+          className="h-14 w-14 rounded-full bg-violet-600 hover:bg-violet-500 hover:scale-105 shadow-lg shadow-violet-500/20 flex items-center justify-center text-white cursor-pointer relative group focus:outline-none"
         >
           <span className="absolute inset-0 rounded-full bg-violet-500/20 group-hover:scale-110 transition-transform duration-300 pointer-events-none animate-ping" style={{ animationDuration: "2.5s" }} />
           <LuSparkles className="h-6 w-6 animate-sparkle" />

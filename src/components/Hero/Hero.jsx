@@ -54,9 +54,6 @@ export default function Hero() {
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
         <div className="absolute -top-40 -left-40 w-96 h-96 bg-violet-400/20 dark:bg-violet-900/10 rounded-full blur-3xl animate-pulse" style={{ animationDuration: "8s" }} />
         <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-indigo-400/20 dark:bg-indigo-900/10 rounded-full blur-3xl animate-pulse" style={{ animationDuration: "12s" }} />
-        
-        {/* Soft grid overlay for a premium tech feel */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#8b5cf60a_1px,transparent_1px),linear-gradient(to_bottom,#8b5cf60a_1px,transparent_1px)] bg-[size:24px_24px] dark:bg-[linear-gradient(to_right,#8b5cf603_1px,transparent_1px),linear-gradient(to_bottom,#8b5cf603_1px,transparent_1px)]" />
       </div>
 
       <div className="mx-auto max-w-7xl w-full z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center h-full py-8">
@@ -96,8 +93,8 @@ export default function Hero() {
               visible: { y: 0, opacity: 1, transition: { type: "spring", stiffness: 100, damping: 15 } }
             }}
           >
-            Plan Smarter.<br />
-            Travel Better.
+            Plan <span className="text-violet-600 dark:text-violet-400">Smarter.</span><br />
+            Travel <span className="text-violet-600 dark:text-violet-400">Better.</span>
           </motion.h1>
 
           <motion.p 
@@ -156,22 +153,9 @@ export default function Hero() {
             <div className="absolute w-80 h-80 rounded-full border-2 border-violet-500/20 dark:border-violet-400/15 animate-ripple-2 pointer-events-none" />
             <div className="absolute w-80 h-80 rounded-full border-2 border-violet-500/20 dark:border-violet-400/15 animate-ripple-4 pointer-events-none" />
             
-            {/* Gradual fading glow aura outside the image border */}
-            <div
-              className="absolute w-[360px] h-[360px] rounded-full pointer-events-none opacity-40 dark:opacity-30 blur-xl animate-pulse"
-              style={{
-                background: "radial-gradient(circle, rgba(139, 92, 246, 0.15) 30%, rgba(139, 92, 246, 0.03) 65%, transparent 90%)",
-                animationDuration: "5s"
-              }}
-            />
-            
-            {/* Center Brand Sphere (Larger + Floating Animation + Radial Fade Mask) */}
+            {/* Center Brand Sphere (Larger + Floating Animation) */}
             <div 
               className="absolute w-80 h-80 rounded-full overflow-hidden group animate-float-slow"
-              style={{
-                maskImage: "radial-gradient(circle, black 40%, transparent 85%)",
-                WebkitMaskImage: "radial-gradient(circle, black 40%, transparent 85%)"
-              }}
             >
               {/* Overlay in-animation (no exit out animation mode) */}
               <AnimatePresence>

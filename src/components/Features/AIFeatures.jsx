@@ -220,7 +220,7 @@ export default function AIFeatures() {
                       fill
                       className="object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
+                    <div className="absolute inset-0 bg-black/50" />
                     <span className="absolute top-3 left-3 bg-violet-600/90 backdrop-blur-sm text-[8px] font-black text-white px-2 py-0.5 rounded-full border border-violet-500/20">
                       98% MATCH FOR YOU
                     </span>

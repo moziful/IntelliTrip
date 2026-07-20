@@ -11,7 +11,9 @@ import {
   LuChevronRight,
   LuCircleAlert,
   LuSparkles,
-  LuChrome
+  LuChrome,
+  LuEye,
+  LuEyeOff
 } from "react-icons/lu";
 
 export default function LoginPage() {
@@ -24,6 +26,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [isDemoLoading, setIsDemoLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -75,7 +78,7 @@ export default function LoginPage() {
         {/* Top Branding */}
         <div className="flex flex-col items-center mb-8 text-center">
           <Link href="/" className="flex items-center gap-2 mb-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-violet-650 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-violet-500/25">
+            <div className="h-10 w-10 rounded-xl bg-violet-600 flex items-center justify-center text-white shadow-lg shadow-violet-500/25">
               <LuGlobe className="h-5.5 w-5.5" />
             </div>
             <span className="text-xl font-extrabold text-violet-955 dark:text-white">
@@ -129,14 +132,22 @@ export default function LoginPage() {
               <div className="relative flex items-center">
                 <LuLock className="absolute left-4 h-4.5 w-4.5 text-violet-400" />
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   id="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-12 pr-4 py-3 rounded-2xl border border-violet-200/60 dark:border-violet-800/40 bg-white/95 dark:bg-[#110326]/90 text-xs sm:text-sm font-semibold text-violet-955 dark:text-white placeholder-violet-400/60 focus:outline-none focus:border-violet-500 dark:focus:border-violet-650 transition-colors"
+                  className="w-full pl-12 pr-12 py-3 rounded-2xl border border-violet-200/60 dark:border-violet-800/40 bg-white/95 dark:bg-[#110326]/90 text-xs sm:text-sm font-semibold text-violet-955 dark:text-white placeholder-violet-400/60 focus:outline-none focus:border-violet-500 dark:focus:border-violet-650 transition-colors"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-4 text-violet-400 hover:text-violet-600 dark:hover:text-violet-300 transition-colors cursor-pointer"
+                  tabIndex={-1}
+                >
+                  {showPassword ? <LuEyeOff className="h-4 w-4" /> : <LuEye className="h-4 w-4" />}
+                </button>
               </div>
             </div>
 
@@ -144,7 +155,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isLoading || isDemoLoading}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-violet-650 to-indigo-500 text-white font-extrabold text-xs shadow-lg shadow-violet-500/20 hover:shadow-xl hover:shadow-violet-500/35 hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 group focus:outline-none mt-2"
+              className="w-full py-3.5 rounded-2xl bg-violet-600 text-white font-extrabold text-xs shadow-lg shadow-violet-500/20 hover:shadow-xl hover:shadow-violet-500/35 hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 group focus:outline-none mt-2"
             >
               <span>{isLoading ? "Signing In..." : "Sign In"}</span>
               {!isLoading && <LuChevronRight className="h-4.5 w-4.5 transform group-hover:translate-x-0.5 transition-transform" />}

@@ -40,7 +40,7 @@ export default function Newsletter() {
             
             <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-violet-955 dark:text-white leading-tight">
               Join the Future <br className="hidden sm:inline" />
-              <span className="bg-gradient-to-r from-violet-650 to-indigo-500 bg-clip-text text-transparent dark:from-violet-400 dark:to-indigo-300">
+              <span className="text-violet-600 dark:text-violet-400">
                 of Agentic Travel
               </span>
             </h2>
@@ -99,7 +99,7 @@ export default function Newsletter() {
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-violet-650 to-indigo-500 text-white font-extrabold text-sm shadow-lg shadow-violet-500/20 hover:shadow-xl hover:shadow-violet-500/35 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 group focus:outline-none"
+                    className="w-full py-3.5 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-extrabold text-sm shadow-lg shadow-violet-500/20 hover:shadow-xl hover:shadow-violet-500/35 hover:-translate-y-0.5 transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 group focus:outline-none"
                   >
                     <span>Subscribe to Updates</span>
                     <LuSend className="h-4 w-4 transform group-hover:translate-x-1 group-hover:-translate-y-0.5 transition-transform duration-250" />

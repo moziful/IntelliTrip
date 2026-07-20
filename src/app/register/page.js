@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   LuUser, 
   LuMail, 
@@ -14,11 +15,37 @@ import {
   LuCircleAlert,
   LuSparkles,
   LuCamera,
-  LuLoader
+  LuLoader,
+  LuEye,
+  LuEyeOff,
+  LuMap,
+  LuShieldCheck,
+  LuCircleCheck
 } from "react-icons/lu";
 
+const ROLES = [
+  {
+    id: "user",
+    label: "Traveller",
+    description: "Explore destinations, plan itineraries, and save your favourite spots.",
+    icon: <LuMap className="h-7 w-7" />,
+    color: "bg-violet-600",
+    border: "border-violet-500/40",
+    highlight: "text-violet-600 dark:text-violet-400",
+  },
+  {
+    id: "admin",
+    label: "Admin",
+    description: "Manage destinations, moderate reviews, and oversee platform data.",
+    icon: <LuShieldCheck className="h-7 w-7" />,
+    color: "bg-rose-500",
+    border: "border-rose-500/40",
+    highlight: "text-rose-500 dark:text-rose-400",
+  },
+];
+
 export default function RegisterPage() {
-  const { register } = useAuth();
+  const { register, updateRole } = useAuth();
   const router = useRouter();
   const fileInputRef = useRef(null);
   
@@ -32,28 +59,29 @@ export default function RegisterPage() {
   
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+  // Role selection state — shown after successful registration
+  const [showRolePicker, setShowRolePicker] = useState(false);
+  const [selectedRole, setSelectedRole] = useState(null);
+  const [isRoleLoading, setIsRoleLoading] = useState(false);
+  const [registeredName, setRegisteredName] = useState("");
 
   const handlePhotoUpload = async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Preview immediately
     const reader = new FileReader();
     reader.onloadend = () => setPhotoPreview(reader.result);
     reader.readAsDataURL(file);
 
-    // Upload to ImageBB via our API route
     setIsUploading(true);
     setError("");
     try {
       const formData = new FormData();
       formData.append("image", file);
-
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-
+      const res = await fetch("/api/upload", { method: "POST", body: formData });
       const data = await res.json();
       if (data.url) {
         setPhotoUrl(data.url);
@@ -88,14 +116,24 @@ export default function RegisterPage() {
       if (res?.error) {
         setError(res.error.message || "Failed to create account.");
       } else {
-        router.push("/");
-        router.refresh();
+        // Show role picker instead of redirecting
+        setRegisteredName(name.split(" ")[0]);
+        setShowRolePicker(true);
       }
     } catch (err) {
       setError("An unexpected error occurred. Please try again.");
     } finally {
       setIsLoading(false);
     }
+  };
+
+  const handleRoleConfirm = async () => {
+    if (!selectedRole) return;
+    setIsRoleLoading(true);
+    updateRole(selectedRole);
+    // Small delay for UX
+    await new Promise((r) => setTimeout(r, 600));
+    router.push("/dashboard");
   };
 
   return (
@@ -109,7 +147,7 @@ export default function RegisterPage() {
         {/* Top Branding */}
         <div className="flex flex-col items-center mb-8 text-center">
           <Link href="/" className="flex items-center gap-2 mb-3">
-            <div className="h-10 w-10 rounded-xl bg-gradient-to-tr from-violet-650 to-indigo-500 flex items-center justify-center text-white shadow-lg shadow-violet-500/25">
+            <div className="h-10 w-10 rounded-xl bg-violet-600 flex items-center justify-center text-white shadow-lg shadow-violet-500/25">
               <LuGlobe className="h-5.5 w-5.5" />
             </div>
             <span className="text-xl font-extrabold text-violet-955 dark:text-white">
@@ -216,14 +254,22 @@ export default function RegisterPage() {
               <div className="relative flex items-center">
                 <LuLock className="absolute left-4 h-4.5 w-4.5 text-violet-400" />
                 <input
-                  type="password"
+                  type={showPassword ? "text" : "password"}
                   id="password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-12 pr-4 py-3 rounded-2xl border border-violet-200/60 dark:border-violet-800/40 bg-white/95 dark:bg-[#110326]/90 text-xs sm:text-sm font-semibold text-violet-955 dark:text-white placeholder-violet-400/60 focus:outline-none focus:border-violet-500 dark:focus:border-violet-650 transition-colors"
+                  className="w-full pl-12 pr-12 py-3 rounded-2xl border border-violet-200/60 dark:border-violet-800/40 bg-white/95 dark:bg-[#110326]/90 text-xs sm:text-sm font-semibold text-violet-955 dark:text-white placeholder-violet-400/60 focus:outline-none focus:border-violet-500 dark:focus:border-violet-650 transition-colors"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((v) => !v)}
+                  className="absolute right-4 text-violet-400 hover:text-violet-600 dark:hover:text-violet-300 transition-colors cursor-pointer"
+                  tabIndex={-1}
+                >
+                  {showPassword ? <LuEyeOff className="h-4 w-4" /> : <LuEye className="h-4 w-4" />}
+                </button>
               </div>
             </div>
 
@@ -235,14 +281,22 @@ export default function RegisterPage() {
               <div className="relative flex items-center">
                 <LuLock className="absolute left-4 h-4.5 w-4.5 text-violet-400" />
                 <input
-                  type="password"
+                  type={showConfirmPassword ? "text" : "password"}
                   id="confirmPassword"
                   required
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="w-full pl-12 pr-4 py-3 rounded-2xl border border-violet-200/60 dark:border-violet-800/40 bg-white/95 dark:bg-[#110326]/90 text-xs sm:text-sm font-semibold text-violet-955 dark:text-white placeholder-violet-400/60 focus:outline-none focus:border-violet-500 dark:focus:border-violet-650 transition-colors"
+                  className="w-full pl-12 pr-12 py-3 rounded-2xl border border-violet-200/60 dark:border-violet-800/40 bg-white/95 dark:bg-[#110326]/90 text-xs sm:text-sm font-semibold text-violet-955 dark:text-white placeholder-violet-400/60 focus:outline-none focus:border-violet-500 dark:focus:border-violet-650 transition-colors"
                 />
+                <button
+                  type="button"
+                  onClick={() => setShowConfirmPassword((v) => !v)}
+                  className="absolute right-4 text-violet-400 hover:text-violet-600 dark:hover:text-violet-300 transition-colors cursor-pointer"
+                  tabIndex={-1}
+                >
+                  {showConfirmPassword ? <LuEyeOff className="h-4 w-4" /> : <LuEye className="h-4 w-4" />}
+                </button>
               </div>
             </div>
 
@@ -250,7 +304,7 @@ export default function RegisterPage() {
             <button
               type="submit"
               disabled={isLoading || isUploading}
-              className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-violet-650 to-indigo-500 text-white font-extrabold text-xs shadow-lg shadow-violet-500/20 hover:shadow-xl hover:shadow-violet-500/35 hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 group focus:outline-none mt-2"
+              className="w-full py-3.5 rounded-2xl bg-violet-600 text-white font-extrabold text-xs shadow-lg shadow-violet-500/20 hover:shadow-xl hover:shadow-violet-500/35 hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 group focus:outline-none mt-2"
             >
               <span>{isLoading ? "Creating Account..." : "Create Account"}</span>
               {!isLoading && <LuChevronRight className="h-4.5 w-4.5 transform group-hover:translate-x-0.5 transition-transform" />}
@@ -272,6 +326,98 @@ export default function RegisterPage() {
         </div>
 
       </div>
+
+      {/* ── Role Picker Modal Overlay ── */}
+      <AnimatePresence>
+        {showRolePicker && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.92, y: 24 }}
+              transition={{ type: "spring", stiffness: 280, damping: 24 }}
+              className="w-full max-w-md bg-white dark:bg-[#110326] border border-violet-100/80 dark:border-violet-800/40 rounded-3xl shadow-2xl p-8 flex flex-col gap-6"
+            >
+              {/* Header */}
+              <div className="flex flex-col items-center text-center gap-2">
+                <div className="h-12 w-12 rounded-2xl bg-violet-100 dark:bg-violet-900/40 flex items-center justify-center text-violet-600 dark:text-violet-400 mb-1">
+                  <LuSparkles className="h-6 w-6 animate-pulse" />
+                </div>
+                <h2 className="text-xl font-extrabold text-violet-955 dark:text-white">
+                  Welcome, <span className="text-violet-600 dark:text-violet-400">{registeredName}!</span>
+                </h2>
+                <p className="text-xs font-semibold text-violet-700/60 dark:text-violet-300/60 max-w-xs leading-relaxed">
+                  Account created successfully. Choose your role to personalise your experience.
+                </p>
+              </div>
+
+              {/* Role Cards */}
+              <div className="flex flex-col gap-3">
+                {ROLES.map((role) => {
+                  const isSelected = selectedRole === role.id;
+                  return (
+                    <button
+                      key={role.id}
+                      type="button"
+                      onClick={() => setSelectedRole(role.id)}
+                      className={`relative w-full text-left p-5 rounded-2xl border-2 transition-all duration-200 cursor-pointer focus:outline-none flex items-center gap-4 ${
+                        isSelected
+                          ? `${role.border} bg-violet-50/60 dark:bg-violet-950/20 shadow-md`
+                          : "border-violet-100/60 dark:border-violet-800/30 bg-white/60 dark:bg-[#110326]/40 hover:border-violet-300/50 dark:hover:border-violet-700/40"
+                      }`}
+                    >
+                      {/* Icon */}
+                      <div className={`${role.color} text-white h-12 w-12 rounded-xl flex items-center justify-center shrink-0 shadow-md`}>
+                        {role.icon}
+                      </div>
+
+                      {/* Text */}
+                      <div className="flex flex-col gap-0.5 flex-1 min-w-0">
+                        <span className={`text-sm font-extrabold ${isSelected ? role.highlight : "text-violet-955 dark:text-white"}`}>
+                          {role.label}
+                        </span>
+                        <span className="text-[11px] font-semibold text-violet-700/60 dark:text-violet-300/60 leading-relaxed">
+                          {role.description}
+                        </span>
+                      </div>
+
+                      {/* Selected check */}
+                      {isSelected && (
+                        <motion.div
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          className={`shrink-0 ${role.highlight}`}
+                        >
+                          <LuCircleCheck className="h-5 w-5" />
+                        </motion.div>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Confirm Button */}
+              <button
+                type="button"
+                disabled={!selectedRole || isRoleLoading}
+                onClick={handleRoleConfirm}
+                className="w-full py-3.5 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-extrabold text-sm shadow-lg shadow-violet-500/20 hover:-translate-y-0.5 disabled:opacity-40 disabled:pointer-events-none transition-all duration-200 cursor-pointer flex items-center justify-center gap-2"
+              >
+                {isRoleLoading ? (
+                  <><LuLoader className="h-4 w-4 animate-spin" /> Setting up your dashboard...</>
+                ) : (
+                  <><span>Continue to Dashboard</span><LuChevronRight className="h-4 w-4" /></>
+                )}
+              </button>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

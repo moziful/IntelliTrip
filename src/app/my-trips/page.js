@@ -113,7 +113,7 @@ export default function MyTripsPage() {
                 });
                 closeModal();
               });
-            }} className="text-xs font-black text-white bg-gradient-to-r from-violet-650 to-indigo-500 px-3.5 py-2.5 rounded-xl flex items-center gap-1 cursor-pointer">
+            }} className="text-xs font-black text-white bg-violet-600 hover:bg-violet-500 px-3.5 py-2.5 rounded-xl flex items-center gap-1 cursor-pointer">
               <LuPlus className="h-4 w-4" /> Add Trip
             </button>
           </div>

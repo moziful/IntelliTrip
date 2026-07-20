@@ -169,7 +169,7 @@ export default function AIAssistantPage() {
           <button
             type="submit"
             disabled={!input.trim() || loading}
-            className="h-10 w-10 rounded-xl bg-gradient-to-r from-violet-650 to-indigo-500 hover:from-violet-600 hover:to-indigo-600 text-white flex items-center justify-center shadow-md disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0"
+            className="h-10 w-10 rounded-xl bg-violet-600 hover:bg-violet-500 text-white flex items-center justify-center shadow-md disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer shrink-0"
           >
             <LuSend className="h-4 w-4" />
           </button>

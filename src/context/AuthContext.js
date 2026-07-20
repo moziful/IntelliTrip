@@ -36,9 +36,17 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    await authClient.signOut({
-      callbackURL: "/login",
-    });
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("intellitrip_demo_role");
+    }
+    setCustomRole(null);
+    try {
+      await authClient.signOut({
+        callbackURL: "/login",
+      });
+    } catch (err) {
+      console.error("Error during signOut:", err);
+    }
     router.refresh();
   };
 

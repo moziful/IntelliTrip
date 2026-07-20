@@ -276,7 +276,7 @@ function ExploreContent() {
                     onClick={() => setCurrentPage(pNum)}
                     className={`h-9 w-9 rounded-xl text-xs font-black border transition-all cursor-pointer ${
                       isActive
-                        ? "bg-gradient-to-r from-violet-600 to-indigo-600 text-white border-violet-650 shadow-md shadow-violet-500/10"
+                        ? "bg-violet-600 text-white border-violet-600 shadow-md shadow-violet-500/10"
                         : "border-violet-200/50 dark:border-violet-800/40 bg-white dark:bg-[#110326]/40 text-violet-855 dark:text-white hover:bg-violet-50 dark:hover:bg-violet-955/20"
                     }`}
                   >
