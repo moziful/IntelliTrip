@@ -26,26 +26,26 @@ import {
 } from "react-icons/lu";
 
 const TRAVELLER_NAV = [
-  { label: "Overview", path: "/dashboard", icon: <LuLayoutDashboard className="h-4.5 w-4.5" /> },
-  { label: "My Trips", path: "/dashboard/trips", icon: <LuLuggage className="h-4.5 w-4.5" /> },
-  { label: "Favorites", path: "/dashboard/favorites", icon: <LuHeart className="h-4.5 w-4.5" /> },
-  { label: "AI Itineraries", path: "/dashboard/itineraries", icon: <LuSparkles className="h-4.5 w-4.5" /> },
+  { label: "Overview", tab: "overview", icon: <LuLayoutDashboard className="h-4.5 w-4.5" /> },
+  { label: "My Trips", tab: "trips", icon: <LuLuggage className="h-4.5 w-4.5" /> },
+  { label: "Favorites", tab: "favorites", icon: <LuHeart className="h-4.5 w-4.5" /> },
+  { label: "AI Itineraries", tab: "itineraries", icon: <LuSparkles className="h-4.5 w-4.5" /> },
 ];
 
 const ORGANIZER_NAV = [
-  { label: "Overview", path: "/dashboard", icon: <LuLayoutDashboard className="h-4.5 w-4.5" /> },
-  { label: "My Destinations", path: "/dashboard/my-destinations", icon: <LuMap className="h-4.5 w-4.5" /> },
-  { label: "Bookings", path: "/dashboard/bookings", icon: <LuLuggage className="h-4.5 w-4.5" /> },
-  { label: "Reviews", path: "/dashboard/reviews", icon: <LuMessageSquare className="h-4.5 w-4.5" /> },
-  { label: "Analytics", path: "/dashboard/analytics", icon: <LuChartBar className="h-4.5 w-4.5" /> },
+  { label: "Overview", tab: "overview", icon: <LuLayoutDashboard className="h-4.5 w-4.5" /> },
+  { label: "My Destinations", tab: "my-destinations", icon: <LuMap className="h-4.5 w-4.5" /> },
+  { label: "Bookings", tab: "bookings", icon: <LuLuggage className="h-4.5 w-4.5" /> },
+  { label: "Reviews", tab: "reviews", icon: <LuMessageSquare className="h-4.5 w-4.5" /> },
+  { label: "Analytics", tab: "analytics", icon: <LuChartBar className="h-4.5 w-4.5" /> },
 ];
 
 const ADMIN_NAV = [
-  { label: "Overview", path: "/dashboard", icon: <LuLayoutDashboard className="h-4.5 w-4.5" /> },
-  { label: "Manage Users", path: "/dashboard/users", icon: <LuUsers className="h-4.5 w-4.5" /> },
-  { label: "Manage Destinations", path: "/dashboard/destinations", icon: <LuGlobe className="h-4.5 w-4.5" /> },
-  { label: "Manage Reviews", path: "/dashboard/reviews", icon: <LuMessageSquare className="h-4.5 w-4.5" /> },
-  { label: "Analytics", path: "/dashboard/analytics", icon: <LuChartBar className="h-4.5 w-4.5" /> },
+  { label: "Overview", tab: "overview", icon: <LuLayoutDashboard className="h-4.5 w-4.5" /> },
+  { label: "Manage Users", tab: "users", icon: <LuUsers className="h-4.5 w-4.5" /> },
+  { label: "Manage Destinations", tab: "destinations", icon: <LuGlobe className="h-4.5 w-4.5" /> },
+  { label: "Manage Reviews", tab: "reviews", icon: <LuMessageSquare className="h-4.5 w-4.5" /> },
+  { label: "Analytics", tab: "analytics", icon: <LuChartBar className="h-4.5 w-4.5" /> },
 ];
 
 function getRoleNav(role) {
@@ -72,7 +72,7 @@ function getRoleBadgeColor(role) {
   }
 }
 
-export default function DashboardLayout({ children }) {
+export default function DashboardLayout({ children, activeTab, setActiveTab }) {
   const pathname = usePathname();
   const { user, logout } = useAuth();
   const { theme, setTheme } = useTheme();
@@ -132,13 +132,15 @@ export default function DashboardLayout({ children }) {
         {/* Navigation */}
         <nav className="flex-1 overflow-y-auto p-3 flex flex-col gap-1">
           {navItems.map((item) => {
-            const isActive = pathname === item.path;
+            const isActive = activeTab === item.tab;
             return (
-              <Link
-                key={item.path}
-                href={item.path}
-                onClick={() => setIsSidebarOpen(false)}
-                className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-150 ${
+              <button
+                key={item.tab}
+                onClick={() => {
+                  if (setActiveTab) setActiveTab(item.tab);
+                  setIsSidebarOpen(false);
+                }}
+                className={`flex items-center gap-3 px-4 py-2.5 rounded-xl text-xs font-bold transition-all duration-150 cursor-pointer w-full text-left ${
                   isActive
                     ? "bg-violet-100 dark:bg-violet-900/40 text-violet-700 dark:text-violet-300 border border-violet-200/50 dark:border-violet-800/40"
                     : "text-violet-800/60 dark:text-violet-300/60 hover:bg-violet-50 dark:hover:bg-violet-900/20 hover:text-violet-700 dark:hover:text-violet-300 border border-transparent"
@@ -146,7 +148,7 @@ export default function DashboardLayout({ children }) {
               >
                 {item.icon}
                 <span>{item.label}</span>
-              </Link>
+              </button>
             );
           })}
         </nav>
