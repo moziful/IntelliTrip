@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "@/context/ThemeContext";
 import Image from "next/image";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   LuHouse,
   LuCompass,
@@ -242,69 +243,77 @@ export default function Navbar() {
       </div>
 
       {/* Mobile/Tablet Menu Drawer - Visible below LG */}
-      {isMobileMenuOpen && (
-        <div className="absolute left-0 right-0 top-full border-b border-violet-200/50 dark:border-violet-900/50 bg-white dark:bg-[#110326]/98 px-4 py-6 shadow-2xl lg:hidden z-50 transition-colors duration-150">
-          <div className="flex flex-col gap-3 bg-violet-50/50 dark:bg-violet-900/20 border border-violet-200/50 dark:border-violet-900/30 p-2 rounded-xl">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                href={item.path}
-                // Hides high priority links inside the drawer on tablets (md:hidden) since they are already outside in the header
-                className={`${linkClass(item.path)} w-full py-3 ${item.priority === "high" ? "md:hidden" : ""}`}
-                onClick={() => setIsMobileMenuOpen(false)}
-              >
-                {item.icon}
-                <span>{item.label}</span>
-              </Link>
-            ))}
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.28, ease: "easeInOut" }}
+            className="absolute left-0 right-0 top-full border-b border-violet-200/50 dark:border-violet-900/50 bg-white dark:bg-[#110326]/98 px-4 py-6 shadow-2xl lg:hidden z-50 overflow-hidden"
+          >
+            <div className="flex flex-col gap-3 bg-violet-50/50 dark:bg-violet-900/20 border border-violet-200/50 dark:border-violet-900/30 p-2 rounded-xl">
+              {navItems.map((item) => (
+                <Link
+                  key={item.path}
+                  href={item.path}
+                  // Hides high priority links inside the drawer on tablets (md:hidden) since they are already outside in the header
+                  className={`${linkClass(item.path)} w-full py-3 ${item.priority === "high" ? "md:hidden" : ""}`}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  {item.icon}
+                  <span>{item.label}</span>
+                </Link>
+              ))}
 
-            <div className="h-px bg-violet-200 dark:bg-violet-900/50 my-1" />
+              <div className="h-px bg-violet-200 dark:bg-violet-900/50 my-1" />
 
-            {/* Mobile/Tablet Auth / Profile Section */}
-            {isLoggedIn ? (
-              <div className="flex flex-col gap-2">
-                <div className="flex items-center gap-3 rounded-xl border border-violet-200 dark:border-violet-800 bg-white dark:bg-[#110326] px-4 py-3">
-                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-500/10 dark:bg-violet-500/20 ring-2 ring-violet-500/30">
-                    <span className="text-xs font-black text-violet-600 dark:text-violet-300">
-                      {getInitials(user.name)}
-                    </span>
+              {/* Mobile/Tablet Auth / Profile Section */}
+              {isLoggedIn ? (
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center gap-3 rounded-xl border border-violet-200 dark:border-violet-800 bg-white dark:bg-[#110326] px-4 py-3">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-500/10 dark:bg-violet-500/20 ring-2 ring-violet-500/30">
+                      <span className="text-xs font-black text-violet-600 dark:text-violet-300">
+                        {getInitials(user.name)}
+                      </span>
+                    </div>
+                    <div className="min-w-0 flex flex-col items-start">
+                      <p className="truncate text-sm font-bold text-violet-955 dark:text-violet-200">
+                        {user.name}
+                      </p>
+                      <p className="truncate text-xs text-violet-600 dark:text-violet-400">
+                        {user.email}
+                      </p>
+                    </div>
                   </div>
-                  <div className="min-w-0 flex flex-col items-start">
-                    <p className="truncate text-sm font-bold text-violet-955 dark:text-violet-200">
-                      {user.name}
-                    </p>
-                    <p className="truncate text-xs text-violet-600 dark:text-violet-400">
-                      {user.email}
-                    </p>
-                  </div>
+                  <button
+                    onClick={() => {
+                      setIsLoggedIn(false);
+                      setIsMobileMenuOpen(false);
+                    }}
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 py-2.5 text-sm font-black text-red-600 dark:text-red-400 transition-all duration-200 hover:bg-red-500/20"
+                  >
+                    <LuLogOut className="text-lg" />
+                    <span>Sign Out</span>
+                  </button>
                 </div>
+              ) : (
                 <button
                   onClick={() => {
-                    setIsLoggedIn(false);
+                    setIsLoggedIn(true);
                     setIsMobileMenuOpen(false);
                   }}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 py-2.5 text-sm font-black text-red-600 dark:text-red-400 transition-all duration-200 hover:bg-red-500/20"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-650 dark:bg-violet-500 py-3 text-sm font-black text-white dark:text-violet-955 hover:bg-violet-600 dark:hover:bg-violet-400 transition-all duration-200 shadow-md"
                 >
-                  <LuLogOut className="text-lg" />
-                  <span>Sign Out</span>
+                  <LuUser className="text-lg" />
+                  <span>Get started</span>
                 </button>
-              </div>
-            ) : (
-              <button
-                onClick={() => {
-                  setIsLoggedIn(true);
-                  setIsMobileMenuOpen(false);
-                }}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-650 dark:bg-violet-500 py-3 text-sm font-black text-white dark:text-violet-955 hover:bg-violet-600 dark:hover:bg-violet-400 transition-all duration-200 shadow-md"
-              >
-                <LuUser className="text-lg" />
-                <span>Get started</span>
-              </button>
-            )}
+              )}
 
-          </div>
-        </div>
-      )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 }

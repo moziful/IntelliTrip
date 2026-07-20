@@ -5,6 +5,7 @@ import SearchBar from "./SearchBar";
 import Button from "../ui/Button";
 import Image from "next/image";
 import { LuSparkles, LuGlobe, LuTrendingUp, LuUsers, LuMap, LuSend, LuCompass } from "react-icons/lu";
+import { motion } from "framer-motion";
 
 export default function Hero() {
   const handleSearch = (query) => {
@@ -26,33 +27,76 @@ export default function Hero() {
 
       <div className="mx-auto max-w-7xl w-full z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center h-full py-8">
         
-        {/* Left column: Headings, CTA & Search */}
-        <div className="lg:col-span-7 flex flex-col justify-center items-start text-left space-y-6">
+        {/* Left column: Headings, CTA & Search (Staggered Entrance Animation) */}
+        <motion.div 
+          className="lg:col-span-7 flex flex-col justify-center items-start text-left space-y-6"
+          initial="hidden"
+          animate="visible"
+          variants={{
+            hidden: { opacity: 0 },
+            visible: {
+              opacity: 1,
+              transition: {
+                staggerChildren: 0.12
+              }
+            }
+          }}
+        >
           
           {/* Badge */}
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100/80 dark:bg-violet-900/30 text-violet-650 dark:text-violet-300 text-xs font-bold border border-violet-200/30">
+          <motion.div 
+            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100/80 dark:bg-violet-900/30 text-violet-650 dark:text-violet-300 text-xs font-bold border border-violet-200/30"
+            variants={{
+              hidden: { y: -10, opacity: 0 },
+              visible: { y: 0, opacity: 1, transition: { duration: 0.5 } }
+            }}
+          >
             <LuSparkles className="h-3.5 w-3.5 animate-sparkle" />
             <span>Agentic AI Travel Planner</span>
-          </div>
+          </motion.div>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-violet-955 dark:text-white leading-tight">
+          <motion.h1 
+            className="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-violet-955 dark:text-white leading-tight"
+            variants={{
+              hidden: { y: 20, opacity: 0 },
+              visible: { y: 0, opacity: 1, transition: { type: "spring", stiffness: 100, damping: 15 } }
+            }}
+          >
             Plan Smarter.<br />
             <span className="bg-gradient-to-r from-violet-600 to-indigo-500 bg-clip-text text-transparent dark:from-violet-400 dark:to-indigo-300">
               Travel Better.
             </span>
-          </h1>
+          </motion.h1>
 
-          <p className="text-sm sm:text-base text-violet-800/70 dark:text-violet-200/70 max-w-lg leading-relaxed">
+          <motion.p 
+            className="text-sm sm:text-base text-violet-800/70 dark:text-violet-200/70 max-w-lg leading-relaxed"
+            variants={{
+              hidden: { y: 15, opacity: 0 },
+              visible: { y: 0, opacity: 1, transition: { duration: 0.6 } }
+            }}
+          >
             IntelliTrip combines Agentic AI memory and reasoning with custom travel plans. Discover destinations, design smart itineraries, and navigate with your AI travel buddy.
-          </p>
+          </motion.p>
 
           {/* SearchBar Component */}
-          <div className="w-full pt-2">
+          <motion.div 
+            className="w-full pt-2"
+            variants={{
+              hidden: { y: 15, opacity: 0 },
+              visible: { y: 0, opacity: 1, transition: { duration: 0.6 } }
+            }}
+          >
             <SearchBar onSearch={handleSearch} />
-          </div>
+          </motion.div>
 
           {/* CTA Buttons */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <motion.div 
+            className="flex flex-wrap items-center gap-3 pt-2"
+            variants={{
+              hidden: { y: 15, opacity: 0 },
+              visible: { y: 0, opacity: 1, transition: { duration: 0.6 } }
+            }}
+          >
             <Button variant="primary" className="px-6 py-3">
               <LuSparkles className="text-sm animate-sparkle" />
               <span>Generate AI Itinerary</span>
@@ -61,11 +105,16 @@ export default function Hero() {
               <LuCompass className="text-sm" />
               <span>Explore Hotspots</span>
             </Button>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
 
-        {/* Right column: Futuristic vector AI illustration */}
-        <div className="lg:col-span-5 hidden lg:flex items-center justify-center relative h-full">
+        {/* Right column: Futuristic vector AI illustration (Scale & Fade Entrance) */}
+        <motion.div 
+          className="lg:col-span-5 hidden lg:flex items-center justify-center relative h-full"
+          initial={{ scale: 0.95, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+        >
           <div className="relative w-[500px] h-[500px] flex items-center justify-center">
             
             {/* Pulsing orbital rings (expanding dashed waves) */}
@@ -95,15 +144,14 @@ export default function Hero() {
                 WebkitMaskImage: "radial-gradient(circle, black 40%, transparent 85%)"
               }}
             >
-              <Image
-                src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=600&q=80"
-                alt="Exotic sunset travel destination"
+              <Image 
+                src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80" 
+                alt="IntelliTrip Travel AI Illustration"
                 fill
-                className="object-cover group-hover:scale-110 transition-transform duration-700 rounded-full"
+                className="object-cover group-hover:scale-110 transition-transform duration-700 select-none pointer-events-none"
                 priority
               />
-              {/* Light image tint to blend with theme */}
-              <div className="absolute inset-0 bg-violet-950/10 dark:bg-violet-950/20 mix-blend-overlay" />
+              <div className="absolute inset-0 bg-violet-955/10 dark:bg-violet-955/20 mix-blend-overlay" />
             </div>
 
             {/* Orbiting Floating Badges (Combined Orbit + Independent Floating Motion) */}
@@ -161,7 +209,7 @@ export default function Hero() {
             </div>
             
           </div>
-        </div>
+        </motion.div>
 
       </div>
     </section>
