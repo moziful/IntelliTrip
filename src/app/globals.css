@@ -108,41 +108,41 @@ body {
 
 @keyframes orbit-1 {
   0% {
-    transform: rotate(45deg) translate(220px) rotate(-45deg);
+    transform: rotate(45deg) translate(var(--orbit-radius, 220px)) rotate(-45deg);
   }
 
   100% {
-    transform: rotate(405deg) translate(220px) rotate(-405deg);
+    transform: rotate(405deg) translate(var(--orbit-radius, 220px)) rotate(-405deg);
   }
 }
 
 @keyframes orbit-2 {
   0% {
-    transform: rotate(135deg) translate(220px) rotate(-135deg);
+    transform: rotate(135deg) translate(var(--orbit-radius, 220px)) rotate(-135deg);
   }
 
   100% {
-    transform: rotate(495deg) translate(220px) rotate(-495deg);
+    transform: rotate(495deg) translate(var(--orbit-radius, 220px)) rotate(-495deg);
   }
 }
 
 @keyframes orbit-3 {
   0% {
-    transform: rotate(225deg) translate(220px) rotate(-225deg);
+    transform: rotate(225deg) translate(var(--orbit-radius, 220px)) rotate(-225deg);
   }
 
   100% {
-    transform: rotate(585deg) translate(220px) rotate(-585deg);
+    transform: rotate(585deg) translate(var(--orbit-radius, 220px)) rotate(-585deg);
   }
 }
 
 @keyframes orbit-4 {
   0% {
-    transform: rotate(315deg) translate(220px) rotate(-315deg);
+    transform: rotate(315deg) translate(var(--orbit-radius, 220px)) rotate(-315deg);
   }
 
   100% {
-    transform: rotate(675deg) translate(220px) rotate(-675deg);
+    transform: rotate(675deg) translate(var(--orbit-radius, 220px)) rotate(-675deg);
   }
 }
 

@@ -63,7 +63,7 @@ export default function Hero() {
         
         {/* Left column: Headings, CTA & Search (Staggered Entrance Animation) */}
         <motion.div 
-          className="lg:col-span-7 flex flex-col justify-center items-start text-left space-y-6"
+          className="lg:col-span-7 flex flex-col justify-center items-start text-left space-y-6 order-last lg:order-first"
           initial="hidden"
           animate="visible"
           variants={{
@@ -139,8 +139,8 @@ export default function Hero() {
 
         {/* Right column: Futuristic vector AI illustration (Scale & Fade Entrance) */}
         <motion.div 
-          className="lg:col-span-5 hidden lg:flex items-center justify-center relative h-full"
-          initial={{ scale: 0.95, opacity: 0 }}
+          className="lg:col-span-5 flex items-center justify-center relative h-full order-first lg:order-last scale-50 lg:scale-100 origin-center my-[-80px] lg:my-0"
+          initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
         >
