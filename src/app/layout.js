@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Layout/Footer";
+import AIChatWidget from "@/components/ui/AIChatWidget";
 import { ThemeProvider } from "@/context/ThemeContext";
 import PageTransitionLayout from "@/components/Layout/PageTransitionLayout";
 
@@ -33,6 +34,7 @@ export default function RootLayout({ children }) {
             <PageTransitionLayout>{children}</PageTransitionLayout>
           </main>
           <Footer />
+          <AIChatWidget />
         </ThemeProvider>
       </body>
     </html>
