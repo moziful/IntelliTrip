@@ -38,7 +38,7 @@ export default function AIChatWidget() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, isTyping]);
 
-  const handleSendMessage = (textToSend) => {
+  const handleSendMessage = async (textToSend) => {
     if (!textToSend.trim()) return;
 
     // Add user message
@@ -51,22 +51,20 @@ export default function AIChatWidget() {
     setInputText("");
     setIsTyping(true);
 
-    // Simulate AI response based on context
-    setTimeout(() => {
-      let botResponse = "";
-      const textLower = textToSend.toLowerCase();
+    try {
+      const response = await fetch("/api/ai/chat", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          message: textToSend,
+          pathname: pathname
+        })
+      });
 
-      if (textLower.includes("adventure") || textLower.includes("spot") || textLower.includes("destination")) {
-        botResponse = "Based on our trending logs, I highly recommend visiting Bali (ideal for surfing/temples) or Iceland (incredible glaciers and northern lights). You can check these out in our 'Trending Destinations' grid above!";
-      } else if (textLower.includes("budget") || textLower.includes("optimize") || textLower.includes("cost")) {
-        botResponse = "IntelliTrip's Dynamic Budget Optimizer splits your set travel budget dynamically. If you upgrade hotel tiers, it automatically balances dining and activity costs so you never exceed your cap.";
-      } else if (textLower.includes("page") || textLower.includes("visit") || textLower.includes("where")) {
-        botResponse = `You are currently viewing the '${pathname === "/" ? "Home / Landing" : pathname}' page. You can navigate to /explore to browse destinations, or login to view your personalized Dashboard!`;
-      } else if (textLower.includes("hello") || textLower.includes("hi")) {
-        botResponse = "Hello explorer! How can I help you plan your next dream vacation today?";
-      } else {
-        botResponse = "That's a great question! I can customize an itinerary for you, explain travel guidelines, or walk you through saving destination lists. Let me know if you would like me to detail some of our top hotspots!";
-      }
+      const data = await response.json();
+      const botResponse = data.text || "I apologize, but I encountered an issue. Please try again.";
 
       setMessages((prev) => [
         ...prev,
@@ -76,8 +74,19 @@ export default function AIChatWidget() {
           text: botResponse
         }
       ]);
+    } catch (error) {
+      console.error("Chat error:", error);
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now() + 1,
+          sender: "bot",
+          text: "Sorry, I am having trouble connecting to the travel intelligence service right now. Please try again."
+        }
+      ]);
+    } finally {
       setIsTyping(false);
-    }, 1200);
+    }
   };
 
   return (
