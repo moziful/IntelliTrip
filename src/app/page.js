@@ -1,3 +1,9 @@
+import Hero from "@/components/Hero/Hero";
+
 export default function Home() {
-  return null;
+  return (
+    <div className="flex flex-col flex-1">
+      <Hero />
+    </div>
+  );
 }

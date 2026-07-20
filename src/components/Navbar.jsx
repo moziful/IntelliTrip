@@ -49,7 +49,7 @@ export default function Navbar() {
     { label: "Dashboard", path: "/dashboard", icon: <LuLayoutDashboard className="text-base" />, priority: "high" },
     { label: "Favorites", path: "/favorites", icon: <LuHeart className="text-base" />, priority: "high" },
     { label: "My Trips", path: "/my-trips", icon: <LuLuggage className="text-base" />, priority: "low" },
-    { label: "AI Assistant", path: "/ai-assistant", icon: <LuSparkles className="text-base" />, priority: "high" },
+    { label: "AI Assistant", path: "/ai-assistant", icon: <LuSparkles className="text-base animate-sparkle" />, priority: "high" },
   ];
 
   const navItems = isLoggedIn ? authLinks : guestLinks;
