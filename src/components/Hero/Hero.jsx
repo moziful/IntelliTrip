@@ -139,7 +139,7 @@ export default function Hero() {
 
         {/* Right column: Futuristic vector AI illustration (Scale & Fade Entrance) */}
         <motion.div 
-          className="lg:col-span-5 flex items-center justify-center relative h-full order-first lg:order-last scale-50 lg:scale-100 origin-center my-[-80px] lg:my-0"
+          className="lg:col-span-5 flex items-center justify-center relative h-full order-first lg:order-last scale-50 md:scale-100 lg:scale-100 origin-center my-[-80px] md:my-0 lg:my-0"
           initial={{ scale: 0.5, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}

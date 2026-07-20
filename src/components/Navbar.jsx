@@ -348,7 +348,7 @@ export default function Navbar() {
                 <Link
                   href="/login"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-650 dark:bg-violet-500 py-3 text-sm font-black text-white dark:text-violet-955 hover:bg-violet-600 dark:hover:bg-violet-400 transition-all duration-200 shadow-md"
+                  className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 dark:bg-violet-500 py-3 text-sm font-black text-white dark:text-violet-955 hover:bg-violet-500 dark:hover:bg-violet-400 transition-all duration-200 shadow-md"
                 >
                   <LuUser className="text-lg" />
                   <span>Sign In</span>
