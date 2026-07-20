@@ -105,68 +105,57 @@ body {
   animation: float-four 7.5s ease-in-out infinite;
 }
 
+
 @keyframes orbit-1 {
-
-  0%,
-  100% {
-    transform: rotate(45deg) translate(255px) rotate(-45deg);
+  0% {
+    transform: rotate(45deg) translate(220px) rotate(-45deg);
   }
-
-  50% {
-    transform: rotate(110deg) translate(168px) rotate(-110deg);
+  100% {
+    transform: rotate(405deg) translate(220px) rotate(-405deg);
   }
 }
 
 @keyframes orbit-2 {
-
-  0%,
-  100% {
-    transform: rotate(135deg) translate(255px) rotate(-135deg);
+  0% {
+    transform: rotate(135deg) translate(220px) rotate(-135deg);
   }
-
-  50% {
-    transform: rotate(200deg) translate(168px) rotate(-200deg);
+  100% {
+    transform: rotate(495deg) translate(220px) rotate(-495deg);
   }
 }
 
 @keyframes orbit-3 {
-
-  0%,
-  100% {
-    transform: rotate(225deg) translate(255px) rotate(-225deg);
+  0% {
+    transform: rotate(225deg) translate(220px) rotate(-225deg);
   }
-
-  50% {
-    transform: rotate(290deg) translate(168px) rotate(-290deg);
+  100% {
+    transform: rotate(585deg) translate(220px) rotate(-585deg);
   }
 }
 
 @keyframes orbit-4 {
-
-  0%,
-  100% {
-    transform: rotate(315deg) translate(255px) rotate(-315deg);
+  0% {
+    transform: rotate(315deg) translate(220px) rotate(-315deg);
   }
-
-  50% {
-    transform: rotate(380deg) translate(168px) rotate(-380deg);
+  100% {
+    transform: rotate(675deg) translate(220px) rotate(-675deg);
   }
 }
 
 .animate-orbit-1 {
-  animation: orbit-1 25s ease-in-out infinite;
+  animation: orbit-1 35s linear infinite;
 }
 
 .animate-orbit-2 {
-  animation: orbit-2 25s ease-in-out infinite;
+  animation: orbit-2 35s linear infinite;
 }
 
 .animate-orbit-3 {
-  animation: orbit-3 25s ease-in-out infinite;
+  animation: orbit-3 35s linear infinite;
 }
 
 .animate-orbit-4 {
-  animation: orbit-4 25s ease-in-out infinite;
+  animation: orbit-4 35s linear infinite;
 }
 
 .animate-float-slow {

@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { LuBrain, LuShieldCheck, LuSparkles, LuCoins } from "react-icons/lu";
+import SectionHeader from "../ui/SectionHeader";
 
 const FEATURES = [
   {
@@ -33,7 +34,13 @@ const FEATURES = [
 
 export default function WhyIntelliTrip() {
   return (
-    <section className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-transparent relative overflow-hidden">
+    <motion.section 
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-120px" }}
+      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+      className="w-full py-20 px-4 sm:px-6 lg:px-8 bg-transparent relative overflow-hidden"
+    >
       
       {/* Background Subtle Gradient Glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-violet-500/5 dark:bg-violet-900/5 rounded-full blur-3xl pointer-events-none" />
@@ -41,24 +48,12 @@ export default function WhyIntelliTrip() {
       <div className="mx-auto max-w-7xl relative z-10">
         
         {/* Section Header */}
-        <motion.div 
-          className="flex flex-col items-center text-center space-y-3 mb-16"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100/80 dark:bg-violet-900/30 text-violet-650 dark:text-violet-300 text-xs font-bold border border-violet-200/30">
-            <LuShieldCheck className="h-3.5 w-3.5" />
-            <span>The IntelliTrip Difference</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-violet-955 dark:text-white">
-            Why Plan with IntelliTrip?
-          </h2>
-          <p className="text-sm sm:text-base text-violet-850/60 dark:text-violet-200/60 max-w-xl">
-            We go beyond standard templates. Our agentic travel suite is built to learn, adapt, and build realistic travel solutions.
-          </p>
-        </motion.div>
+        <SectionHeader 
+          badgeText="The IntelliTrip Difference"
+          badgeIcon={<LuShieldCheck className="h-3.5 w-3.5" />}
+          title="Why Plan with IntelliTrip?"
+          description="We go beyond standard templates. Our agentic travel suite is built to learn, adapt, and build realistic travel solutions."
+        />
 
         {/* Features Columns Grid */}
         <motion.div 
@@ -112,6 +107,6 @@ export default function WhyIntelliTrip() {
         </motion.div>
 
       </div>
-    </section>
+    </motion.section>
   );
 }
