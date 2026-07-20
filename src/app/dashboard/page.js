@@ -574,6 +574,189 @@ export default function DashboardPage() {
             </div>
           </div>
         );
+      case "trips":
+        return (
+          <div className="flex flex-col gap-4">
+            <h2 className="text-sm font-black text-violet-955 dark:text-white uppercase tracking-wider">Manage Platform Bookings & Itineraries</h2>
+            <div className="bg-white dark:bg-[#110326]/40 border border-violet-100 dark:border-violet-900/30 rounded-2xl overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b border-violet-100 dark:border-violet-900/30 bg-violet-50/20">
+                      {["User ID", "Destination", "Dates", "Status", "Control"].map((h) => (
+                        <th key={h} className="text-left text-[10px] font-black text-violet-500/60 dark:text-violet-400/60 uppercase tracking-wider py-3 px-4">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {dbData.trips.map((b) => (
+                      <tr key={b._id} className="border-b border-violet-100/50 dark:border-violet-900/20 last:border-0">
+                        <td className="py-3 px-4 text-xs font-bold text-violet-955 dark:text-white">{b.userId}</td>
+                        <td className="py-3 px-4 text-xs text-violet-850 dark:text-violet-200">{b.destination}</td>
+                        <td className="py-3 px-4 text-xs text-violet-600/60 dark:text-violet-400/60">{b.dates}</td>
+                        <td className="py-3 px-4">
+                          <span className={`text-[9px] font-black px-2 py-1 rounded capitalize ${
+                            b.status === "upcoming" ? "bg-emerald-500/10 text-emerald-600" : "bg-violet-500/10 text-violet-600"
+                          }`}>{b.status}</span>
+                        </td>
+                        <td className="py-3 px-4">
+                          <button onClick={() => {
+                            triggerModal("Cancel Booking", `Cancel itinerary booking: ${b.destination}?`, "danger", () => {
+                              executeMutation("delete", "trips", {}, b._id);
+                              closeModal();
+                            });
+                          }} className="h-6 w-6 rounded hover:bg-rose-100 flex items-center justify-center text-rose-500 cursor-pointer">
+                            <LuTrash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        );
+      case "favorites":
+        return (
+          <div className="flex flex-col gap-4">
+            <h2 className="text-sm font-black text-violet-955 dark:text-white uppercase tracking-wider">All Saved Favorites</h2>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {dbData.favorites.map((f) => {
+                const dest = dbData.destinations.find(d => d._id === f.destinationId);
+                return (
+                  <div key={f._id} className="bg-white dark:bg-[#110326]/40 border border-violet-100 dark:border-violet-900/30 rounded-2xl p-4 flex items-center gap-4">
+                    <span className="text-3xl shrink-0">📍</span>
+                    <div className="flex-1 min-w-0">
+                      <h3 className="text-xs font-black text-violet-955 dark:text-white truncate">{dest?.title || "Saved Place"}</h3>
+                      <p className="text-[10px] text-violet-600/50 dark:text-violet-400/50">User: {f.userId}</p>
+                    </div>
+                    <button onClick={() => {
+                      triggerModal("Delete Favorite", "Remove favorite link?", "danger", () => {
+                        executeMutation("delete", "favorites", {}, f._id);
+                        closeModal();
+                      });
+                    }} className="h-6 w-6 rounded hover:bg-rose-100 flex items-center justify-center text-rose-500 cursor-pointer">
+                      <LuTrash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      case "itineraries":
+        return (
+          <div className="flex flex-col gap-4">
+            <h2 className="text-sm font-black text-violet-955 dark:text-white uppercase tracking-wider">AI Recommendations Feed</h2>
+            <div className="flex flex-col gap-3">
+              {dbData.destinations.slice(0, 5).map((dest) => (
+                <div key={dest._id} className="bg-white dark:bg-[#110326]/40 border border-violet-100 dark:border-violet-900/30 rounded-2xl p-4 flex items-center gap-4">
+                  <div className="h-10 w-10 rounded-xl bg-violet-500/10 text-violet-650 flex items-center justify-center shrink-0">
+                    <LuSparkles className="h-5 w-5" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <h3 className="text-xs font-black text-violet-955 dark:text-white truncate">{dest.title}</h3>
+                    <p className="text-[10px] text-violet-600/50">Category: {dest.category} • Budget estimate: ${dest.budget}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case "my-destinations":
+        return (
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-black text-violet-955 dark:text-white uppercase tracking-wider">Organizers' Active Packages</h2>
+              <button onClick={() => {
+                triggerModal("Post Package", "Publish a global tourist destination package directly?", "info", () => {
+                  executeMutation("insert", "destinations", {
+                    title: "Machu Picchu Vista",
+                    country: "Peru",
+                    city: "Cusco",
+                    budget: 1800,
+                    category: "Adventure",
+                    rating: 4.9
+                  });
+                  closeModal();
+                });
+              }} className="text-xs font-black text-white bg-gradient-to-r from-violet-650 to-indigo-500 px-3 py-2 rounded-xl flex items-center gap-1 cursor-pointer">
+                <LuPlus className="h-4 w-4" /> Add Destination
+              </button>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {dbData.destinations.map((d) => (
+                <div key={d._id} className="bg-white dark:bg-[#110326]/40 border border-violet-100 dark:border-violet-900/30 rounded-2xl p-5 flex flex-col gap-3">
+                  <div>
+                    <h3 className="text-xs font-black text-violet-955 dark:text-white">{d.title}</h3>
+                    <p className="text-[10px] text-violet-600/50">{d.country}</p>
+                  </div>
+                  <div className="flex items-center justify-between border-y border-violet-100/55 dark:border-violet-900/10 py-2">
+                    <span className="text-[10px] text-violet-500/60 font-semibold">Rating Score: <strong>{d.rating || "N/A"}</strong></span>
+                    <span className="text-[10px] text-violet-500/60 font-semibold">Budget: <strong className="text-emerald-500">${d.budget}</strong></span>
+                  </div>
+                  <div className="flex items-center justify-between mt-1">
+                    <span className="text-[9px] font-black px-2 py-0.5 rounded-full border bg-emerald-500/10 text-emerald-500 border-emerald-500/20">
+                      active
+                    </span>
+                    <button onClick={() => {
+                      triggerModal("Delete Listing", `Delete listing package: ${d.title}?`, "danger", () => {
+                        executeMutation("delete", "destinations", {}, d._id);
+                        closeModal();
+                      });
+                    }} className="h-6 w-6 rounded hover:bg-rose-100 flex items-center justify-center text-rose-500 cursor-pointer">
+                      <LuTrash2 className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      case "bookings":
+        return (
+          <div className="flex flex-col gap-4">
+            <h2 className="text-sm font-black text-violet-955 dark:text-white uppercase tracking-wider">All Active Platform Bookings</h2>
+            <div className="bg-white dark:bg-[#110326]/40 border border-violet-100 dark:border-violet-900/30 rounded-2xl overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b border-violet-100 dark:border-violet-900/30 bg-violet-50/20">
+                      {["User ID", "Destination Package", "Dates", "Status", "Action"].map((h) => (
+                        <th key={h} className="text-left text-[10px] font-black text-violet-500/60 dark:text-violet-400/60 uppercase tracking-wider py-3 px-4">{h}</th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {dbData.trips.map((b) => (
+                      <tr key={b._id} className="border-b border-violet-100/50 dark:border-violet-900/20 last:border-0">
+                        <td className="py-3 px-4 text-xs font-bold text-violet-955 dark:text-white">{b.userId}</td>
+                        <td className="py-3 px-4 text-xs text-violet-850 dark:text-violet-200">{b.destination}</td>
+                        <td className="py-3 px-4 text-xs text-violet-600/60 dark:text-violet-400/60">{b.dates}</td>
+                        <td className="py-3 px-4">
+                          <span className={`text-[9px] font-black px-2 py-1 rounded capitalize ${
+                            b.status === "upcoming" ? "bg-emerald-500/10 text-emerald-600" : "bg-violet-500/10 text-violet-600"
+                          }`}>{b.status}</span>
+                        </td>
+                        <td className="py-3 px-4">
+                          <button onClick={() => {
+                            triggerModal("Cancel Booking", `Cancel itinerary booking: ${b.destination}?`, "danger", () => {
+                              executeMutation("delete", "trips", {}, b._id);
+                              closeModal();
+                            });
+                          }} className="h-6 w-6 rounded hover:bg-rose-100 flex items-center justify-center text-rose-500 cursor-pointer">
+                            <LuTrash2 className="h-3.5 w-3.5" />
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        );
       default:
         return (
           <AdminOverview 

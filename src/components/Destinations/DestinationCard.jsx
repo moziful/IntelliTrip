@@ -1,12 +1,38 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { LuMapPin, LuStar, LuCalendar, LuDollarSign, LuFlame } from "react-icons/lu";
+import { LuMapPin, LuStar, LuCalendar, LuDollarSign, LuFlame, LuHeart } from "react-icons/lu";
 import { motion } from "framer-motion";
+import { useAuth } from "@/context/AuthContext";
 
 export default function DestinationCard({ dest }) {
+  const { user } = useAuth();
+  const [isSaved, setIsSaved] = useState(false);
+  const [favId, setFavId] = useState(null);
+
+  const [isMutating, setIsMutating] = useState(false);
+
+  useEffect(() => {
+    const checkFavorite = async () => {
+      if (!user) return;
+      try {
+        const res = await fetch(`/api/dashboard?userId=${user.id}&role=${user.role}`);
+        const data = await res.json();
+        if (data.favorites) {
+          const match = data.favorites.find((f) => f.destinationId === dest._id);
+          if (match) {
+            setIsSaved(true);
+            setFavId(match._id);
+          }
+        }
+      } catch (e) {
+        console.error("Failed to check favorite status:", e);
+      }
+    };
+    checkFavorite();
+  }, [user, dest._id]);
   return (
     <motion.div
       layout
@@ -52,6 +78,68 @@ export default function DestinationCard({ dest }) {
             <LuStar className="h-3 w-3 fill-amber-500" />
             <span>{dest.rating || "5.0"}</span>
           </div>
+
+          {/* Floating Bookmark Button */}
+          {user && (
+            <button
+              disabled={isMutating}
+              onClick={async (e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsMutating(true);
+                try {
+                  if (isSaved) {
+                    // Remove from favorites
+                    const res = await fetch("/api/dashboard", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        action: "delete",
+                        collection: "favorites",
+                        id: favId
+                      })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                      setIsSaved(false);
+                      setFavId(null);
+                    }
+                  } else {
+                    // Add to favorites
+                    const res = await fetch("/api/dashboard", {
+                      method: "POST",
+                      headers: { "Content-Type": "application/json" },
+                      body: JSON.stringify({
+                        action: "insert",
+                        collection: "favorites",
+                        data: {
+                          userId: user.id,
+                          destinationId: dest._id
+                        }
+                      })
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                      setIsSaved(true);
+                      setFavId(data.id);
+                    }
+                  }
+                } catch (err) {
+                  console.error("Bookmark toggle failed:", err);
+                } finally {
+                  setIsMutating(false);
+                }
+              }}
+              className="absolute z-15 bottom-3 right-3 h-8 w-8 rounded-full bg-white/95 dark:bg-[#110326]/90 backdrop-blur-md border border-violet-200/20 flex items-center justify-center cursor-pointer shadow-sm hover:scale-105 transition-all text-rose-500 disabled:opacity-80"
+              title={isSaved ? "Remove Favorite" : "Save to Favorites"}
+            >
+              {isMutating ? (
+                <div className="h-3.5 w-3.5 rounded-full border border-rose-500 border-t-transparent animate-spin" />
+              ) : (
+                <LuHeart className={`h-4.5 w-4.5 ${isSaved ? "fill-rose-500" : ""}`} />
+              )}
+            </button>
+          )}
         </div>
 
         {/* Card Details */}

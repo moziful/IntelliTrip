@@ -45,7 +45,14 @@ const ADMIN_NAV = [
   { label: "Manage Users", tab: "users", icon: <LuUsers className="h-4.5 w-4.5" /> },
   { label: "Manage Destinations", tab: "destinations", icon: <LuGlobe className="h-4.5 w-4.5" /> },
   { label: "Manage Reviews", tab: "reviews", icon: <LuMessageSquare className="h-4.5 w-4.5" /> },
-  { label: "Analytics", tab: "analytics", icon: <LuChartBar className="h-4.5 w-4.5" /> },
+  { label: "Platform Analytics", tab: "analytics", icon: <LuChartBar className="h-4.5 w-4.5" /> },
+  // Traveller Tabs
+  { label: "My Trips", tab: "trips", icon: <LuLuggage className="h-4.5 w-4.5" /> },
+  { label: "Favorites", tab: "favorites", icon: <LuHeart className="h-4.5 w-4.5" /> },
+  { label: "AI Itineraries", tab: "itineraries", icon: <LuSparkles className="h-4.5 w-4.5" /> },
+  // Organizer Tabs
+  { label: "My Destinations", tab: "my-destinations", icon: <LuMap className="h-4.5 w-4.5" /> },
+  { label: "Bookings", tab: "bookings", icon: <LuLuggage className="h-4.5 w-4.5" /> },
 ];
 
 function getRoleNav(role) {
