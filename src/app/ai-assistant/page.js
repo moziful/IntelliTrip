@@ -97,33 +97,30 @@ export default function AIAssistantPage() {
 
       {/* Chat Area Container */}
       <div className="flex-1 min-h-0 bg-white dark:bg-[#110326]/40 border border-violet-100 dark:border-violet-900/30 rounded-2xl flex flex-col shadow-sm overflow-hidden mb-4">
-        
+
         {/* Messages Body */}
         <div className="flex-1 overflow-y-auto p-6 space-y-4">
           {messages.map((msg, idx) => (
             <div
               key={idx}
-              className={`flex items-start gap-3 max-w-[80%] ${
-                msg.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"
-              }`}
+              className={`flex items-start gap-3 max-w-[80%] ${msg.role === "user" ? "ml-auto flex-row-reverse" : "mr-auto"
+                }`}
             >
-              <div className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 shadow-sm border ${
-                msg.role === "user" 
-                  ? "bg-violet-650 text-white border-violet-600" 
+              <div className={`h-8 w-8 rounded-full flex items-center justify-center shrink-0 shadow-sm border ${msg.role === "user"
+                  ? "bg-violet-650 text-white border-violet-600"
                   : "bg-white dark:bg-[#110326] text-violet-650 dark:text-violet-300 border-violet-100 dark:border-violet-900/20"
-              }`}>
+                }`}>
                 {msg.role === "user" ? <LuUser className="h-4 w-4" /> : <LuBot className="h-4 w-4" />}
               </div>
-              <div className={`p-4 rounded-2xl text-xs leading-relaxed font-semibold ${
-                msg.role === "user"
-                  ? "bg-violet-650 text-white rounded-tr-none shadow-md shadow-violet-500/5"
+              <div className={`p-4 rounded-2xl text-xs leading-relaxed font-semibold ${msg.role === "user"
+                  ? "bg-violet-100 text-violet-955 dark:bg-violet-650 dark:text-white rounded-tr-none shadow-md shadow-violet-500/5"
                   : "bg-violet-50/40 dark:bg-[#070112]/50 text-violet-855 dark:text-violet-200 rounded-tl-none border border-violet-100/55 dark:border-violet-900/10"
-              }`}>
+                }`}>
                 {msg.text}
               </div>
             </div>
           ))}
-          
+
           {loading && (
             <div className="flex items-start gap-3 max-w-[80%] mr-auto animate-pulse">
               <div className="h-8 w-8 rounded-full bg-violet-100 dark:bg-violet-900/30 border border-violet-100 dark:border-violet-900/20 flex items-center justify-center shrink-0 text-violet-500">

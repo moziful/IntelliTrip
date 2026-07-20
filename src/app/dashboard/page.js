@@ -8,6 +8,7 @@ import TravellerOverview from "@/components/Dashboard/Traveller/TravellerOvervie
 import OrganizerOverview from "@/components/Dashboard/Organizer/OrganizerOverview";
 import AdminOverview from "@/components/Dashboard/Admin/AdminOverview";
 import ConfirmModal from "@/components/ui/ConfirmModal";
+import ItineraryPlanner from "@/components/Dashboard/Traveller/ItineraryPlanner";
 import { 
   LuCalendar, 
   LuDollarSign, 
@@ -195,27 +196,7 @@ export default function DashboardPage() {
           </div>
         );
       case "itineraries":
-        return (
-          <div className="flex flex-col gap-4">
-            <h2 className="text-sm font-black text-violet-955 dark:text-white uppercase tracking-wider">AI Recommendation & Travel Plans</h2>
-            <div className="flex flex-col gap-3">
-              {dbData.destinations.slice(0, 3).map((dest) => (
-                <div key={dest._id} className="bg-white dark:bg-[#110326]/40 border border-violet-100 dark:border-violet-900/30 rounded-2xl p-4 flex items-center gap-4">
-                  <div className="h-10 w-10 rounded-xl bg-violet-500/10 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
-                    <LuSparkles className="h-5 w-5" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <h3 className="text-xs font-black text-violet-955 dark:text-white truncate">AI Plan: {dest.title}</h3>
-                    <p className="text-[10px] text-violet-600/50 dark:text-violet-400/50">Category: {dest.category} • Budget estimate: ${dest.budget}</p>
-                  </div>
-                  <button className="text-[10px] font-bold text-violet-500 border border-violet-200 dark:border-violet-800 px-3 py-1.5 rounded-lg hover:bg-violet-50 dark:hover:bg-violet-900/20 transition-colors">
-                    Load Plan
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        );
+        return <ItineraryPlanner user={user} destinations={dbData.destinations} executeMutation={executeMutation} />;
       default:
         return (
           <TravellerOverview 

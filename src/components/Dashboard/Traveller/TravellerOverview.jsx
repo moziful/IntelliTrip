@@ -162,6 +162,58 @@ export default function TravellerOverview({ user, destinations = [], trips = [],
           })}
         </div>
       </motion.div>
+
+      {/* AI Smart Recommendation Engine */}
+      <motion.div variants={item} className="bg-white dark:bg-[#110326]/40 border border-violet-100 dark:border-violet-900/30 rounded-xl p-5">
+        <div className="flex items-center gap-1.5 mb-4">
+          <LuSparkles className="h-4 w-4 text-violet-600 animate-pulse" />
+          <h2 className="text-xs font-black text-violet-955 dark:text-white uppercase tracking-wider">AI Smart Recommendations</h2>
+        </div>
+        
+        {(() => {
+          // Analyze user's favorite categories
+          const favoriteDests = favorites.map(f => destinations.find(d => d._id === f.destinationId)).filter(Boolean);
+          const favoriteCategories = [...new Set(favoriteDests.map(d => d.category))];
+          
+          // Filter matching destinations that are not already saved
+          let recommendations = destinations.filter(d => 
+            favoriteCategories.includes(d.category) && 
+            !favorites.some(f => f.destinationId === d._id)
+          );
+
+          // Fallback to top rated destinations if no favorites saved yet
+          if (recommendations.length === 0) {
+            recommendations = [...destinations].sort((a, b) => (b.rating || 5) - (a.rating || 5)).slice(0, 3);
+          } else {
+            recommendations = recommendations.slice(0, 3);
+          }
+
+          return (
+            <div className="grid sm:grid-cols-3 gap-4">
+              {recommendations.map((rec) => (
+                <div key={rec._id} className="border border-violet-100/80 dark:border-violet-900/20 rounded-xl p-4 bg-violet-50/20 dark:bg-transparent flex flex-col gap-2 relative">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[8px] font-black uppercase bg-violet-500/10 text-violet-650 px-1.5 py-0.5 rounded border border-violet-500/20">
+                      {rec.category}
+                    </span>
+                    <span className="text-[10px] text-amber-500 font-bold flex items-center gap-0.5">
+                      ★ {rec.rating || "5.0"}
+                    </span>
+                  </div>
+                  <div>
+                    <h4 className="text-xs font-black text-violet-955 dark:text-white truncate">{rec.title}</h4>
+                    <p className="text-[10px] text-violet-600/50 mt-0.5">{rec.city ? `${rec.city}, ${rec.country}` : rec.country}</p>
+                  </div>
+                  <div className="border-t border-violet-100/50 dark:border-violet-900/10 pt-2 flex items-center justify-between mt-1">
+                    <span className="text-[9px] text-violet-600/50">Budget: <strong>${rec.budget}</strong></span>
+                    <span className="text-[9px] text-violet-650 font-extrabold hover:underline cursor-pointer">View</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          );
+        })()}
+      </motion.div>
     </motion.div>
   );
 }
