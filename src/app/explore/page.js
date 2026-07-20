@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import DestinationCard from "@/components/Destinations/DestinationCard";
 import { useSearchParams } from "next/navigation";
 
-export default function ExplorePage() {
+function ExploreContent() {
   const searchParams = useSearchParams();
   const initialSearch = searchParams.get("search") || "";
 
@@ -297,5 +297,19 @@ export default function ExplorePage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function ExplorePage() {
+  return (
+    <React.Suspense fallback={
+      <div className="flex-1 w-full max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-center">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-violet-100/80 dark:bg-violet-900/30 text-violet-655 dark:text-violet-300 text-xs font-bold border border-violet-200/30 animate-pulse">
+          <span>Loading Explore...</span>
+        </div>
+      </div>
+    }>
+      <ExploreContent />
+    </React.Suspense>
   );
 }
