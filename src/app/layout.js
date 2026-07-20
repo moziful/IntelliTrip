@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Layout/Footer";
 import { ThemeProvider } from "@/context/ThemeContext";
 import PageTransitionLayout from "@/components/Layout/PageTransitionLayout";
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children }) {
           <main className="flex-1 flex flex-col">
             <PageTransitionLayout>{children}</PageTransitionLayout>
           </main>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
