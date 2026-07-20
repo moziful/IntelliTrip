@@ -39,7 +39,7 @@ export default function PopularDestinations() {
       return (a.bestSeason || "").localeCompare(b.bestSeason || "");
     }
     return 0;
-  });
+  }).slice(0, 4);
 
   return (
     <section className="w-full py-16 px-4 sm:px-6 lg:px-8 bg-transparent">

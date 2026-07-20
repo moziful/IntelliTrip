@@ -1,16 +1,50 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import SearchBar from "./SearchBar";
 import Button from "../ui/Button";
 import Image from "next/image";
 import { LuSparkles, LuGlobe, LuTrendingUp, LuUsers, LuMap, LuSend, LuCompass } from "react-icons/lu";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
+import { useRouter } from "next/navigation";
 
 export default function Hero() {
+  const router = useRouter();
+  const [images, setImages] = useState([
+    "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80"
+  ]);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const fetchHeroImages = async () => {
+      try {
+        const res = await fetch("/api/dashboard");
+        const data = await res.json();
+        if (data.destinations && data.destinations.length > 0) {
+          const list = data.destinations
+            .map(d => d.imageUrls?.[0])
+            .filter(Boolean);
+          if (list.length > 0) {
+            setImages(list);
+          }
+        }
+      } catch (err) {
+        console.error("Failed to load hero images rotating set:", err);
+      }
+    };
+    fetchHeroImages();
+  }, []);
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % images.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, [images]);
+
   const handleSearch = (query) => {
-    console.log("Searching for:", query);
-    // Routing/search logic will go here
+    router.push(`/explore?search=${encodeURIComponent(query)}`);
   };
 
   return (
@@ -63,9 +97,7 @@ export default function Hero() {
             }}
           >
             Plan Smarter.<br />
-            <span className="bg-gradient-to-r from-violet-600 to-indigo-500 bg-clip-text text-transparent dark:from-violet-400 dark:to-indigo-300">
-              Travel Better.
-            </span>
+            Travel Better.
           </motion.h1>
 
           <motion.p 
@@ -78,9 +110,8 @@ export default function Hero() {
             IntelliTrip combines Agentic AI memory and reasoning with custom travel plans. Discover destinations, design smart itineraries, and navigate with your AI travel buddy.
           </motion.p>
 
-          {/* SearchBar Component */}
           <motion.div 
-            className="w-full pt-2"
+            className="w-full max-w-md"
             variants={{
               hidden: { y: 15, opacity: 0 },
               visible: { y: 0, opacity: 1, transition: { duration: 0.6 } }
@@ -89,23 +120,21 @@ export default function Hero() {
             <SearchBar onSearch={handleSearch} />
           </motion.div>
 
-          {/* CTA Buttons */}
           <motion.div 
-            className="flex flex-wrap items-center gap-3 pt-2"
+            className="flex items-center gap-4"
             variants={{
               hidden: { y: 15, opacity: 0 },
               visible: { y: 0, opacity: 1, transition: { duration: 0.6 } }
             }}
           >
-            <Button variant="primary" className="px-6 py-3">
-              <LuSparkles className="text-sm animate-sparkle" />
-              <span>Generate AI Itinerary</span>
+            <Button variant="primary" size="lg" className="rounded-xl flex items-center gap-1">
+              Start Planning <LuCompass className="h-4 w-4" />
             </Button>
-            <Button variant="outline" className="px-6 py-3">
-              <LuCompass className="text-sm" />
-              <span>Explore Hotspots</span>
+            <Button variant="outline" size="lg" className="rounded-xl">
+              Learn More
             </Button>
           </motion.div>
+
         </motion.div>
 
         {/* Right column: Futuristic vector AI illustration (Scale & Fade Entrance) */}
@@ -144,14 +173,26 @@ export default function Hero() {
                 WebkitMaskImage: "radial-gradient(circle, black 40%, transparent 85%)"
               }}
             >
-              <Image 
-                src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=600&q=80" 
-                alt="IntelliTrip Travel AI Illustration"
-                fill
-                className="object-cover group-hover:scale-110 transition-transform duration-700 select-none pointer-events-none"
-                priority
-              />
-              <div className="absolute inset-0 bg-violet-955/10 dark:bg-violet-955/20 mix-blend-overlay" />
+              {/* Overlay in-animation (no exit out animation mode) */}
+              <AnimatePresence>
+                <motion.div
+                  key={currentImageIndex}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 1 }}
+                  transition={{ duration: 1.2 }}
+                  className="absolute inset-0 w-full h-full"
+                >
+                  <Image 
+                    src={images[currentImageIndex]} 
+                    alt="IntelliTrip Travel AI Illustration"
+                    fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-700 select-none pointer-events-none"
+                    priority
+                  />
+                  <div className="absolute inset-0 bg-violet-955/10 dark:bg-violet-955/20 mix-blend-overlay" />
+                </motion.div>
+              </AnimatePresence>
             </div>
 
             {/* Orbiting Floating Badges (Combined Orbit + Independent Floating Motion) */}

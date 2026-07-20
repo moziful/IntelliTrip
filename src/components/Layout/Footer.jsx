@@ -111,6 +111,15 @@ export default function Footer() {
           <p className="text-[10px] font-bold text-violet-500/60 dark:text-violet-300/40">
             &copy; {new Date().getFullYear()} IntelliTrip Inc. All rights reserved.
           </p>
+          <p className="text-[10px] font-bold text-violet-500/60 dark:text-violet-300/40">
+            Developed by{" "}
+            <Link
+              href="http://moziful.vercel.app/"
+              className="text-sky-400 font-semibold leading-loose uppercase text-[10px] bg-sky-100/20 rounded-sm px-1"
+            >
+              Moziful Haque
+            </Link>
+          </p>
           <div className="flex items-center gap-2 text-[10px] font-bold text-violet-500/60 dark:text-violet-300/40">
             <span>Powered by Gemini</span>
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
