@@ -23,19 +23,14 @@ import {
   LuSend,
   LuUser
 } from "react-icons/lu";
+import { useAuth } from "@/context/AuthContext";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
-  
-  // State to simulate / toggle logged in user for previewing both nav versions
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [user, setUser] = useState({
-    name: "Alex Wanderer",
-    email: "alex@example.com",
-    role: "User", // "User" or "Admin"
-  });
+  const { user, logout } = useAuth();
+  const isLoggedIn = !!user;
 
   const guestLinks = [
     { label: "Home", path: "/", icon: <LuHouse className="text-base" />, priority: "low" },
@@ -149,23 +144,24 @@ export default function Navbar() {
               )}
             </button>
 
-            {/* Demo Toggle Button */}
-            <button
-              onClick={() => setIsLoggedIn(!isLoggedIn)}
-              className="px-2.5 py-1.5 text-[10px] font-semibold rounded-lg bg-violet-100 hover:bg-violet-200/70 dark:bg-violet-900/40 dark:hover:bg-violet-900/70 text-violet-755 dark:text-violet-200 transition-colors"
-              title="Toggle Login State for Demo"
-            >
-              {isLoggedIn ? "Auth" : "Guest"}
-            </button>
-
             {/* Profile Dropdown Section / Get Started Button */}
             {isLoggedIn ? (
               <div className="flex items-center gap-2 group relative mr-2">
                 <button className="flex items-center gap-2 focus:outline-none">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-500/10 dark:bg-violet-500/20 ring-2 ring-violet-500/30">
-                    <span className="text-xs font-black text-violet-600 dark:text-violet-300">
-                      {getInitials(user.name)}
-                    </span>
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-violet-500/10 dark:bg-violet-500/20 ring-2 ring-violet-500/30 overflow-hidden">
+                    {user.image ? (
+                      <Image
+                        src={user.image}
+                        alt={user.name}
+                        width={32}
+                        height={32}
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <span className="text-xs font-black text-violet-600 dark:text-violet-300">
+                        {getInitials(user.name)}
+                      </span>
+                    )}
                   </div>
                   <span className="max-w-25 truncate text-xs font-bold text-violet-855 dark:text-violet-200">
                     {user.name}
@@ -182,11 +178,11 @@ export default function Navbar() {
                       {user.email}
                     </span>
                     <div className="mt-2 text-[10px] font-bold text-violet-500 bg-violet-50 dark:bg-violet-900/30 px-2 py-0.5 rounded-full w-max border border-violet-200/30">
-                      {user.role}
+                      {user.role || "Explorer"}
                     </div>
                   </div>
                   <button
-                    onClick={() => setIsLoggedIn(false)}
+                    onClick={() => logout()}
                     className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-500/20 bg-red-500/10 px-2 py-2 text-xs font-bold text-red-600 dark:text-red-400 transition-all duration-200 hover:bg-red-500/20 cursor-pointer"
                   >
                     <LuLogOut className="text-sm" /> Sign Out
@@ -194,13 +190,13 @@ export default function Navbar() {
                 </div>
               </div>
             ) : (
-              <button
-                onClick={() => setIsLoggedIn(true)}
+              <Link
+                href="/login"
                 className="px-4 mx-1 py-2 text-xs font-black rounded-lg bg-violet-600 dark:bg-violet-500 text-white dark:text-violet-955 hover:bg-violet-500 dark:hover:bg-violet-400 transition-all duration-200 shadow-lg shadow-violet-500/10 flex items-center gap-2"
               >
                 <LuUser className="text-sm" />
-                <span>Get started</span>
-              </button>
+                <span>Sign In</span>
+              </Link>
             )}
 
           </div>
@@ -300,10 +296,20 @@ export default function Navbar() {
               {isLoggedIn ? (
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center gap-3 rounded-xl border border-violet-200 dark:border-violet-800 bg-white dark:bg-[#110326] px-4 py-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-500/10 dark:bg-violet-500/20 ring-2 ring-violet-500/30">
-                      <span className="text-xs font-black text-violet-600 dark:text-violet-300">
-                        {getInitials(user.name)}
-                      </span>
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-violet-500/10 dark:bg-violet-500/20 ring-2 ring-violet-500/30 overflow-hidden">
+                      {user.image ? (
+                        <Image
+                          src={user.image}
+                          alt={user.name}
+                          width={36}
+                          height={36}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <span className="text-xs font-black text-violet-600 dark:text-violet-300">
+                          {getInitials(user.name)}
+                        </span>
+                      )}
                     </div>
                     <div className="min-w-0 flex flex-col items-start">
                       <p className="truncate text-sm font-bold text-violet-955 dark:text-violet-200">
@@ -316,7 +322,7 @@ export default function Navbar() {
                   </div>
                   <button
                     onClick={() => {
-                      setIsLoggedIn(false);
+                      logout();
                       setIsMobileMenuOpen(false);
                     }}
                     className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-500/20 bg-red-500/10 py-2.5 text-sm font-black text-red-600 dark:text-red-400 transition-all duration-200 hover:bg-red-500/20"
@@ -326,16 +332,14 @@ export default function Navbar() {
                   </button>
                 </div>
               ) : (
-                <button
-                  onClick={() => {
-                    setIsLoggedIn(true);
-                    setIsMobileMenuOpen(false);
-                  }}
+                <Link
+                  href="/login"
+                  onClick={() => setIsMobileMenuOpen(false)}
                   className="flex w-full items-center justify-center gap-2 rounded-xl bg-violet-650 dark:bg-violet-500 py-3 text-sm font-black text-white dark:text-violet-955 hover:bg-violet-600 dark:hover:bg-violet-400 transition-all duration-200 shadow-md"
                 >
                   <LuUser className="text-lg" />
-                  <span>Get started</span>
-                </button>
+                  <span>Sign In</span>
+                </Link>
               )}
 
             </div>

@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Layout/Footer";
 import AIChatWidget from "@/components/ui/AIChatWidget";
 import { ThemeProvider } from "@/context/ThemeContext";
+import { AuthProvider } from "@/context/AuthContext";
 import PageTransitionLayout from "@/components/Layout/PageTransitionLayout";
 
 const geistSans = Geist({
@@ -29,12 +30,14 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col transition-colors duration-150">
         <ThemeProvider>
-          <Navbar />
-          <main className="flex-1 flex flex-col">
-            <PageTransitionLayout>{children}</PageTransitionLayout>
-          </main>
-          <Footer />
-          <AIChatWidget />
+          <AuthProvider>
+            <Navbar />
+            <main className="flex-1 flex flex-col">
+              <PageTransitionLayout>{children}</PageTransitionLayout>
+            </main>
+            <Footer />
+            <AIChatWidget />
+          </AuthProvider>
         </ThemeProvider>
       </body>
     </html>
