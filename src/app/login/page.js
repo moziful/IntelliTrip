@@ -11,13 +11,12 @@ import {
   LuChevronRight,
   LuCircleAlert,
   LuSparkles,
-  LuChrome,
   LuEye,
   LuEyeOff
 } from "react-icons/lu";
 
 export default function LoginPage() {
-  const { login, demoLogin } = useAuth();
+  const { login } = useAuth();
   const router = useRouter();
   
   const [email, setEmail] = useState("");
@@ -25,7 +24,6 @@ export default function LoginPage() {
   
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [isDemoLoading, setIsDemoLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e) => {
@@ -48,24 +46,6 @@ export default function LoginPage() {
     }
   };
 
-  const handleDemoClick = async () => {
-    setError("");
-    setIsDemoLoading(true);
-
-    try {
-      const res = await demoLogin();
-      if (res?.error) {
-        setError(res.error.message || "Demo login failed.");
-      } else {
-        router.push("/");
-        router.refresh();
-      }
-    } catch (err) {
-      setError(err.message || "An unexpected error occurred during demo login.");
-    } finally {
-      setIsDemoLoading(false);
-    }
-  };
 
   return (
     <div className="flex-1 flex items-center justify-center py-16 px-4 bg-transparent relative overflow-hidden">
@@ -154,7 +134,7 @@ export default function LoginPage() {
             {/* Submit */}
             <button
               type="submit"
-              disabled={isLoading || isDemoLoading}
+              disabled={isLoading}
               className="w-full py-3.5 rounded-2xl bg-violet-600 text-white font-extrabold text-xs shadow-lg shadow-violet-500/20 hover:shadow-xl hover:shadow-violet-500/35 hover:-translate-y-0.5 disabled:opacity-50 disabled:pointer-events-none transition-all duration-200 cursor-pointer flex items-center justify-center gap-1.5 group focus:outline-none mt-2"
             >
               <span>{isLoading ? "Signing In..." : "Sign In"}</span>
@@ -163,30 +143,6 @@ export default function LoginPage() {
 
           </form>
 
-          {/* Social Sign-In */}
-          <div className="flex flex-col gap-3 mt-1">
-            <button
-              onClick={handleDemoClick}
-              disabled={isLoading || isDemoLoading}
-              className="w-full py-3.5 rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/25 font-black text-xs transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 focus:outline-none disabled:opacity-50"
-            >
-              <LuSparkles className="h-4.5 w-4.5" />
-              <span>{isDemoLoading ? "Seeding Demo Account..." : "Try Demo Account"}</span>
-            </button>
-
-            <button
-              onClick={() => {
-                // Better Auth Google sign-in trigger
-                // Note: requires GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET
-                setError("Google Login requires local client keys. Try Demo Account instead.");
-              }}
-              disabled={isLoading || isDemoLoading}
-              className="w-full py-3.5 rounded-2xl bg-violet-50 hover:bg-violet-100/70 dark:bg-violet-950/25 dark:hover:bg-violet-900/40 text-violet-850 dark:text-violet-300 border border-violet-200/50 dark:border-violet-850 font-black text-xs transition-all duration-200 cursor-pointer flex items-center justify-center gap-2 focus:outline-none disabled:opacity-50"
-            >
-              <LuChrome className="h-4.5 w-4.5" />
-              <span>Sign In with Google</span>
-            </button>
-          </div>
 
           {/* Divider */}
           <div className="h-px bg-violet-100 dark:bg-violet-900/30 w-full" />

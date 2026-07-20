@@ -29,7 +29,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { theme, setTheme } = useTheme();
-  const { user, logout, updateRole } = useAuth();
+  const { user, logout } = useAuth();
   const isLoggedIn = !!user;
 
 

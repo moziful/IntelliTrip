@@ -11,10 +11,11 @@ const AuthContext = createContext({
   register: async () => {},
   logout: async () => {},
   demoLogin: async () => {},
+  refreshSession: async () => {},
 });
 
 export function AuthProvider({ children }) {
-  const { data: session, isPending } = authClient.useSession();
+  const { data: session, isPending, refetch } = authClient.useSession();
   const router = useRouter();
 
   const login = async (email, password) => {
@@ -36,10 +37,6 @@ export function AuthProvider({ children }) {
   };
 
   const logout = async () => {
-    if (typeof window !== "undefined") {
-      localStorage.removeItem("intellitrip_demo_role");
-    }
-    setCustomRole(null);
     try {
       await authClient.signOut({
         callbackURL: "/login",
@@ -82,33 +79,19 @@ export function AuthProvider({ children }) {
     }
   };
 
-  const [customRole, setCustomRole] = React.useState(null);
-
-  React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      const saved = localStorage.getItem("intellitrip_demo_role");
-      if (saved) setCustomRole(saved);
+  // Re-fetches the session from the server so the latest role from MongoDB
+  // is reflected immediately without a full page reload.
+  const refreshSession = async () => {
+    if (typeof refetch === "function") {
+      await refetch();
     }
-  }, []);
-
-  const updateRole = (newRole) => {
-    setCustomRole(newRole);
-    if (typeof window !== "undefined") {
-      localStorage.setItem("intellitrip_demo_role", newRole);
-    }
+    router.refresh();
   };
 
-  const activeUser = session?.user 
-    ? { ...session.user, role: customRole || session.user.role || "user" }
-    : customRole 
-      ? {
-          id: customRole === "admin" ? "demo-admin-id" : customRole === "organizer" ? "demo-organizer-id" : "demo-user-id",
-          name: `Demo ${customRole.charAt(0).toUpperCase() + customRole.slice(1)}`,
-          email: `${customRole}@demo.intellitrip.com`,
-          role: customRole,
-          image: null,
-        }
-      : null;
+  // Role is read directly from the session (stored in MongoDB by Better-Auth).
+  const activeUser = session?.user
+    ? { ...session.user, role: session.user.role || "user" }
+    : null;
 
   return (
     <AuthContext.Provider
@@ -119,7 +102,7 @@ export function AuthProvider({ children }) {
         register,
         logout,
         demoLogin,
-        updateRole,
+        refreshSession,
       }}
     >
       {children}

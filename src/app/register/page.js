@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
+import { authClient } from "@/lib/auth-client";
 import { motion, AnimatePresence } from "framer-motion";
 import { 
   LuUser, 
@@ -45,7 +46,7 @@ const ROLES = [
 ];
 
 export default function RegisterPage() {
-  const { register, updateRole } = useAuth();
+  const { register, refreshSession } = useAuth();
   const router = useRouter();
   const fileInputRef = useRef(null);
   
@@ -130,10 +131,38 @@ export default function RegisterPage() {
   const handleRoleConfirm = async () => {
     if (!selectedRole) return;
     setIsRoleLoading(true);
-    updateRole(selectedRole);
-    // Small delay for UX
-    await new Promise((r) => setTimeout(r, 600));
-    router.push("/dashboard");
+    try {
+      // Persist role to MongoDB
+      const session = await authClient.getSession();
+      const userId = session?.data?.user?.id;
+
+      if (userId) {
+        await fetch("/api/dashboard", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "update-user-role",
+            collection: "user",
+            id: userId,
+            data: { role: selectedRole },
+          }),
+        });
+      }
+
+      // Re-fetch session so the updated role from MongoDB is reflected
+      await refreshSession();
+
+      // Small delay for UX
+      await new Promise((r) => setTimeout(r, 600));
+      router.push("/dashboard");
+    } catch (err) {
+      console.error("Failed to update role:", err);
+      // Redirect anyway — role will load from DB on next session fetch
+      await new Promise((r) => setTimeout(r, 400));
+      router.push("/dashboard");
+    } finally {
+      setIsRoleLoading(false);
+    }
   };
 
   return (

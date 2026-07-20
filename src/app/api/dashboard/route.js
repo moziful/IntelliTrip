@@ -74,11 +74,11 @@ export async function POST(request) {
       return NextResponse.json({ success: true, deletedCount: res.deletedCount });
     }
 
-    // Custom role update shortcut helper
+    // Custom role update — match on _id (ObjectId) as stored by Better-Auth's MongoDB adapter
     if (action === "update-user-role") {
       const res = await col.updateOne(
-        { id: id }, // Better-Auth uses custom id field string
-        { $set: { role: data.role } }
+        { _id: new ObjectId(id) },
+        { $set: { role: data.role, updatedAt: new Date() } }
       );
       return NextResponse.json({ success: true, modifiedCount: res.modifiedCount });
     }

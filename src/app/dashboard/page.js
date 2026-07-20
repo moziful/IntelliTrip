@@ -70,7 +70,15 @@ export default function DashboardPage() {
     setActiveTab("overview");
   }, [user?.role]);
 
-  if (isPending) {
+  // Redirect unauthenticated users inside an effect to avoid calling
+  // router.push() during render (which triggers a React setState-in-render warning).
+  useEffect(() => {
+    if (!isPending && !user) {
+      router.push("/login");
+    }
+  }, [isPending, user, router]);
+
+  if (isPending || !user) {
     return (
       <div className="flex-1 flex items-center justify-center py-32">
         <div className="flex flex-col items-center gap-3">
@@ -79,11 +87,6 @@ export default function DashboardPage() {
         </div>
       </div>
     );
-  }
-
-  if (!user) {
-    router.push("/login");
-    return null;
   }
 
   const role = user.role || "user";

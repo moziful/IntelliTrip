@@ -19,4 +19,16 @@ export const auth = betterAuth({
       clientSecret: process.env.GOOGLE_CLIENT_SECRET || "placeholder-google-secret",
     },
   },
+  user: {
+    // Expose the `role` field in the session so it is readable on the client
+    // via session.user.role without needing a separate DB fetch.
+    additionalFields: {
+      role: {
+        type: "string",
+        required: false,
+        defaultValue: "user",
+        returned: true,
+      },
+    },
+  },
 });
