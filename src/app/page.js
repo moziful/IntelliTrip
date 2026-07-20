@@ -1,6 +1,7 @@
 import Hero from "@/components/Hero/Hero";
 import PopularDestinations from "@/components/Destinations/PopularDestinations";
 import WhyIntelliTrip from "@/components/Features/WhyIntelliTrip";
+import AIFeatures from "@/components/Features/AIFeatures";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Hero />
       <PopularDestinations />
       <WhyIntelliTrip />
+      <AIFeatures />
     </div>
   );
 }
