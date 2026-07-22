@@ -10,7 +10,7 @@ async function getDb() {
 export async function GET(request, { params }) {
   try {
     const db = await getDb();
-    const id = params.id;
+    const { id } = await params;
 
     if (!ObjectId.isValid(id)) {
       return NextResponse.json({ error: "Invalid destination ID format" }, { status: 400 });

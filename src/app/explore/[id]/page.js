@@ -34,10 +34,10 @@ export default function DestinationDetailsPage() {
   const [submittingReview, setSubmittingReview] = useState(false);
 
   // Modal
-  const [modal, setModal] = useState({ open: false, title: "", message: "", variant: "info", onConfirm: () => {} });
+  const [modal, setModal] = useState({ open: false, title: "", message: "", variant: "info", onConfirm: () => {}, showConfirm: true, cancelText: "Cancel" });
 
-  const triggerModal = (title, message, variant, onConfirm) => {
-    setModal({ open: true, title, message, variant, onConfirm });
+  const triggerModal = (title, message, variant, onConfirm, showConfirm = true, cancelText = "Cancel") => {
+    setModal({ open: true, title, message, variant, onConfirm, showConfirm, cancelText });
   };
   const closeModal = () => setModal((m) => ({ ...m, open: false }));
 
@@ -137,7 +137,7 @@ export default function DestinationDetailsPage() {
     }
     triggerModal("Book Destination", `Confirm booking trip itinerary to: ${destination.title}?`, "info", async () => {
       try {
-        await fetch("/api/dashboard", {
+        const res = await fetch("/api/dashboard", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -152,10 +152,20 @@ export default function DestinationDetailsPage() {
             }
           })
         });
-        alert("Trip booked! View details in My Trips dashboard.");
+        if (res.ok) {
+          triggerModal(
+            "Trip Booked!",
+            "Your trip has been booked successfully. View details in My Trips dashboard.",
+            "info",
+            null,
+            false,
+            "Ok"
+          );
+        } else {
+          closeModal();
+        }
       } catch (err) {
         console.error(err);
-      } finally {
         closeModal();
       }
     });
@@ -246,6 +256,8 @@ export default function DestinationDetailsPage() {
         message={modal.message}
         variant={modal.variant}
         confirmText="Confirm"
+        cancelText={modal.cancelText || "Cancel"}
+        showConfirm={modal.showConfirm !== false}
       />
 
       <div className="flex-1 w-full max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 flex flex-col gap-10">

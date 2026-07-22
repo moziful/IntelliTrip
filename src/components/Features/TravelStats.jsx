@@ -70,7 +70,7 @@ const STATS_CARDS = [
     visual: (
       <div className="flex flex-wrap gap-1.5 mt-4">
         {["Japan", "Bali", "Italy", "Iceland", "France", "Spain"].map((country, idx) => (
-          <span key={idx} className="text-[9px] font-extrabold px-2 py-0.5 bg-violet-50 dark:bg-violet-955/40 border border-violet-200/30 dark:border-violet-800/20 text-violet-650 dark:text-violet-350 rounded-lg">
+          <span key={idx} className="text-[9px] font-extrabold px-2 py-0.5 bg-violet-50 dark:bg-violet-900/30 border border-violet-200/30 dark:border-violet-800/20 text-violet-650 dark:text-violet-200 rounded-lg">
             {country}
           </span>
         ))}

@@ -14,6 +14,7 @@ export default function ConfirmModal({
   cancelText = "Cancel",
   variant = "danger", // "danger" | "warning" | "info"
   isLoading = false,
+  showConfirm = true,
 }) {
   const variants = {
     danger: {
@@ -77,21 +78,33 @@ export default function ConfirmModal({
             </div>
 
             {/* Actions */}
-            <div className="flex gap-3">
-              <button
-                onClick={onClose}
-                disabled={isLoading}
-                className="flex-1 py-2.5 rounded-xl border border-violet-200 dark:border-violet-800 text-xs font-black text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-900/30 transition-colors cursor-pointer disabled:opacity-50"
-              >
-                {cancelText}
-              </button>
-              <button
-                onClick={onConfirm}
-                disabled={isLoading}
-                className={`flex-1 py-2.5 rounded-xl text-xs font-black text-white shadow-lg transition-all cursor-pointer disabled:opacity-50 ${v.button}`}
-              >
-                {isLoading ? "Processing..." : confirmText}
-              </button>
+            <div className="flex gap-3 w-full">
+              {showConfirm ? (
+                <>
+                  <button
+                    onClick={onClose}
+                    disabled={isLoading}
+                    className="flex-1 py-2.5 rounded-xl border border-violet-200 dark:border-violet-800 text-xs font-black text-violet-700 dark:text-violet-300 hover:bg-violet-50 dark:hover:bg-violet-900/30 transition-colors cursor-pointer disabled:opacity-50"
+                  >
+                    {cancelText}
+                  </button>
+                  <button
+                    onClick={onConfirm}
+                    disabled={isLoading}
+                    className={`flex-1 py-2.5 rounded-xl text-xs font-black text-white shadow-lg transition-all cursor-pointer disabled:opacity-50 ${v.button}`}
+                  >
+                    {isLoading ? "Processing..." : confirmText}
+                  </button>
+                </>
+              ) : (
+                <button
+                  onClick={onClose}
+                  disabled={isLoading}
+                  className={`w-full py-2.5 rounded-xl text-xs font-black text-white shadow-lg transition-all cursor-pointer disabled:opacity-50 ${v.button}`}
+                >
+                  {cancelText}
+                </button>
+              )}
             </div>
           </motion.div>
         </motion.div>

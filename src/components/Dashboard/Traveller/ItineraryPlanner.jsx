@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { LuSparkles, LuLuggage, LuPlus, LuDollarSign, LuSettings, LuCheck, LuArrowRight } from "react-icons/lu";
 import { motion, AnimatePresence } from "framer-motion";
+import ConfirmModal from "@/components/ui/ConfirmModal";
 
 export default function ItineraryPlanner({ user, destinations, executeMutation }) {
   const [destination, setDestination] = useState("");
@@ -14,6 +15,12 @@ export default function ItineraryPlanner({ user, destinations, executeMutation }
 
   const [loading, setLoading] = useState(false);
   const [itinerary, setItinerary] = useState(null);
+
+  const [modal, setModal] = useState({ open: false, title: "", message: "", variant: "info", showConfirm: false });
+  const triggerModal = (title, message, variant = "info", showConfirm = false) => {
+    setModal({ open: true, title, message, variant, showConfirm });
+  };
+  const closeModal = () => setModal((m) => ({ ...m, open: false }));
 
   const handleGenerate = async (e) => {
     e.preventDefault();
@@ -48,7 +55,7 @@ export default function ItineraryPlanner({ user, destinations, executeMutation }
         budget: `$${budget}`,
         status: "upcoming"
       });
-      alert("Itinerary successfully saved to My Trips!");
+      triggerModal("Itinerary Saved!", "Your itinerary has been successfully saved to My Trips!", "info", false);
     } catch (e) {
       console.error(e);
     }
@@ -233,6 +240,15 @@ export default function ItineraryPlanner({ user, destinations, executeMutation }
           )}
         </div>
       </div>
+      <ConfirmModal
+        isOpen={modal.open}
+        onClose={closeModal}
+        title={modal.title}
+        message={modal.message}
+        variant={modal.variant}
+        showConfirm={modal.showConfirm}
+        cancelText="Ok"
+      />
     </div>
   );
 }
